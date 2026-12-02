@@ -86,6 +86,10 @@ All core Alchemix V3 contracts have been audited by top-tier security firms, and
 
 #### The Alchemix Bridge
 
+:::warning alAsset bridging and Arbitrum are being wound down
+[AIP-124](https://snapshot.org/#/s:alchemixstakers.eth/proposal/0x44b245b8062c89552ec623e291f9c6216062893d837c11767b9bd20086354cf8) passed on September 17, 2026. It deprecates alUSD and alETH bridging and winds down v3 on Arbitrum, with each chain’s alAssets becoming independent of the others. The alUSD and alETH bridge routes closed on Ethereum on October 26, 2026 and on Arbitrum on October 29, 2026, so alUSD and alETH can now only be bridged into Optimism. Every ALCX bridge route is still open, including Base. Deposits and new loans on Arbitrum have been paused since November 5, 2026.
+:::
+
 **DVN coverage by chain**
 
 | Chain | LayerZero | Nethermind | Deutsche Telekom | Active DVNs |
@@ -100,7 +104,7 @@ All core Alchemix V3 contracts have been audited by top-tier security firms, and
 - **2-of-3 DVN confirmation (Metis uses 2-of-2)** – No single messaging provider can approve a bridge transaction unilaterally. An attacker would need to compromise 2 of the 3 independent DVNs simultaneously to forge a message.
 - **DAO-controlled DVN list** – AlchemixDAO owns all bridge contracts and can swap out DVNs without taking the system offline. Compromised or misbehaving validators can be replaced via governance.
 - **Ethereum supply ceiling** – A lockbox is used on Mainnet Ethereum. The circulating supply on Ethereum is capped at what was minted there. L2 bridges cannot inflate the token supply; bridged supply can never exceed the Ethereum-side ceiling.
-- **Rate limits & bridge capacity** – Each asset/chain pair has a 24-hour rate limit. If Mainnet inbound capacity is saturated, alAssets may become stranded on L2 and trade at a discount. Verify capacity before large cross-chain positions.
+- **Rate limits & bridge capacity** – Each asset/chain pair has a 24-hour rate limit.
 - **Pinned libraries** – Utilized libraries are pinned to versions that are known to be safe.
 - **xERC20 compatibility** – Our tokens are xERC20 compatible on L2s, which means we can set rate limits and pause bridging from our contracts directly. Rate limits are set per governance.
 - **xERC20 limits** – xERC20 limits are set and maintained by Alchemix DAO Multisig.
@@ -113,21 +117,13 @@ All core Alchemix V3 contracts have been audited by top-tier security firms, and
 | **alUSD** | Ethereum, Optimism, Arbitrum | Minted and burned by the Alchemist and Transmuter on those chains; Linea and Metis hold bridged supply only |
 | **alETH** | Ethereum, Optimism, Arbitrum | Minted and burned by the Alchemist and Transmuter on those chains; Linea and Metis hold bridged supply only |
 
-The Alchemix Bridge is a custom implementation of the LayerZero OFT standard for cross-chain messaging. alAssets can be bridged between supported chains, subject to the rate limits above. Repaying debt and depositing into the Transmuter are possible on Ethereum, Optimism, and Arbitrum, where an Alchemist and Transmuter are deployed. Each Alchemist only accepts alAsset repayments and Transmuter deposits up to the amount it has itself issued, so alAssets bridged in from another chain may exceed what can be burned there. More context on the bridging system can be found in [AIP-120](https://snapshot.org/#/s:alchemixstakers.eth/proposal/0xc1712a76c189e1188118e18a1ed90182360638f5ba7476ce36aa7f1ad4dc5347).
+The Alchemix Bridge is a custom implementation of the LayerZero OFT standard for cross-chain messaging. Repaying debt and depositing into the Transmuter are possible on Ethereum, Optimism, and Arbitrum, where an Alchemist and Transmuter are deployed. Each Alchemist only accepts alAsset repayments and Transmuter deposits up to the amount it has itself issued, so alAssets bridged in from another chain may exceed what can be burned there. More context on the bridging system can be found in [AIP-120](https://snapshot.org/#/s:alchemixstakers.eth/proposal/0xc1712a76c189e1188118e18a1ed90182360638f5ba7476ce36aa7f1ad4dc5347).
 
-Base is a separate market and is not part of the bridge. Its alAsset, [alUSDb](../concepts/alAssets.md#alusdb-on-base), is minted and burned only on Base and cannot be bridged. alUSD that reached Base through the bridge cannot repay alUSDb debt or enter the Base Transmuter.
-
-:::info Bridging and Arbitrum are being wound down
-[AIP-124](https://snapshot.org/#/s:alchemixstakers.eth/proposal/0x44b245b8062c89552ec623e291f9c6216062893d837c11767b9bd20086354cf8) passed on September 17, 2026. It deprecates alUSD and alETH bridging and winds down v3 on Arbitrum, with each chain’s alAssets becoming independent of the others. The team will announce the steps and timing. Until then the routes above stay open, and new alUSD borrowing on Arbitrum is paused.
-:::
-
-:::warning Bridging alAssets back to Mainnet is not guaranteed
-Bridge capacity back to Mainnet is rate-limited. If that capacity is saturated, alAssets may become stranded on L2 and trade at a discount relative to Mainnet prices. Verify available bridge capacity before building a large cross-chain position.
-:::
+Base is a separate market. Its alAsset, [alUSDb](../concepts/alAssets.md#alusdb-on-base), is minted and burned only on Base and cannot be bridged. alUSD that reached Base through the bridge cannot repay alUSDb debt or enter the Base Transmuter.
 
 #### Transmuter and Alchemist
 
-The Alchemist behaves the same on L2 as on Mainnet. The Transmuter (on all chains), however, has a maximum deposit cap that is dictated by the total alAssets minted by the Alchemist on that chain. Thus, there may be scenarios where alAssets purchased on one chain need to be bridged to another chain in order to be deposited to the transmuter. Users should always verify there is adequate space in the Transmuter they intend to use prior to purchasing alAssets.
+The Alchemist behaves the same on L2 as on Mainnet. The Transmuter (on all chains), however, has a maximum deposit cap that is dictated by the total alAssets minted by the Alchemist on that chain. Users should always verify there is adequate space in the Transmuter they intend to use prior to purchasing alAssets.
 
 ### MYT losses & delayed unwrapping
 

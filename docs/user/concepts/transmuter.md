@@ -80,7 +80,7 @@ The figures below are **illustrative only**. The live market price is set by tra
 | Profit                  | 416 USDC = 4.16% in 3 mo = \~16.6% APR     |
 
 :::warning Transmuter deposit caps
-The Transmuter has a deposit cap set per chain, and it can never hold more alAssets than the paired Alchemist has issued. If a Transmuter is full, you may need to bridge alAssets to another chain to deposit.
+The Transmuter has a deposit cap set per chain, and it can never hold more alAssets than the paired Alchemist has issued. If a Transmuter is full, you may need to wait for room to open before you deposit.
 
 **Always verify available Transmuter capacity on your target chain before purchasing alAssets.**
 :::
