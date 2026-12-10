@@ -3,7 +3,7 @@
 > This file contains the Alchemix V3 user and integrator documentation concatenated for AI consumption.
 > Developer and governance sections are still being expanded and are indexed at https://docs.alchemix.fi/llms.txt.
 > Source: https://docs.alchemix.fi
-> Generated: 2026-12-02
+> Generated: 2026-12-10
 
 
 ---
@@ -253,6 +253,11 @@ Alchemix also files a [Token Transparency Filing](#token-transparency-filing) wi
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>Q3 2026</td>
+      <td><a class="button button--primary button--sm" href="/Alchemix_Q3_2026_Financial_Report.pdf" download>Download</a></td>
+      <td><a class="button button--secondary button--sm" href="/Alchemix_Q3_2026_Financial_Report.pdf" target="_blank" rel="noopener noreferrer">View</a></td>
+    </tr>
     <tr>
       <td>Q2 2026</td>
       <td><a class="button button--primary button--sm" href="/Alchemix_Q2_2026_Financial_Report.pdf" download>Download</a></td>

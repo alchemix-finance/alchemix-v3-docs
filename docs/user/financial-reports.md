@@ -22,6 +22,11 @@ Alchemix also files a [Token Transparency Filing](#token-transparency-filing) wi
   </thead>
   <tbody>
     <tr>
+      <td>Q3 2026</td>
+      <td><a class="button button--primary button--sm" href="/Alchemix_Q3_2026_Financial_Report.pdf" download>Download</a></td>
+      <td><a class="button button--secondary button--sm" href="/Alchemix_Q3_2026_Financial_Report.pdf" target="_blank" rel="noopener noreferrer">View</a></td>
+    </tr>
+    <tr>
       <td>Q2 2026</td>
       <td><a class="button button--primary button--sm" href="/Alchemix_Q2_2026_Financial_Report.pdf" download>Download</a></td>
       <td><a class="button button--secondary button--sm" href="/Alchemix_Q2_2026_Financial_Report.pdf" target="_blank" rel="noopener noreferrer">View</a></td>
