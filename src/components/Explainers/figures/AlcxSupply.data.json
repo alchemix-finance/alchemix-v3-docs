@@ -1,0 +1,397 @@
+{
+  "about": "ALCX supply on Ethereum: totalSupply() less the balance of the burn address 0x000000000000000000000000000000000000dEaD, read at archive blocks every 28 days from launch to asOf. The 478,612 ALCX pre-mine was minted twice at launch and the duplicate was sent to the burn address in block 11939247; totalSupply() still counts it, so the contract's total is higher than these figures by burnedAtAsOf. Whole ALCX, rounded. tailStart is the first block where StakingPools (0xAB8e74017a8Cc7c15FFcCd726603790d26d7DeCa) rewardRate() reads 0.05 ALCX per block. Refresh with: node scripts/fetch-alcx-supply.mjs",
+  "asOf": "2026-12-01",
+  "burnedAtAsOf": 478634,
+  "tailStart": {
+    "date": "2024-03-03",
+    "block": 19357757,
+    "supply": 2407090
+  },
+  "points": [
+    {
+      "date": "2021-02-27",
+      "block": 11939247,
+      "supply": 478612
+    },
+    {
+      "date": "2021-03-27",
+      "block": 12119891,
+      "supply": 552077
+    },
+    {
+      "date": "2021-04-24",
+      "block": 12301665,
+      "supply": 627795
+    },
+    {
+      "date": "2021-05-22",
+      "block": 12482850,
+      "supply": 708395
+    },
+    {
+      "date": "2021-06-19",
+      "block": 12663560,
+      "supply": 762766
+    },
+    {
+      "date": "2021-07-17",
+      "block": 12843015,
+      "supply": 780183
+    },
+    {
+      "date": "2021-08-14",
+      "block": 13021991,
+      "supply": 907977
+    },
+    {
+      "date": "2021-09-11",
+      "block": 13203196,
+      "supply": 928687
+    },
+    {
+      "date": "2021-10-09",
+      "block": 13383276,
+      "supply": 946764
+    },
+    {
+      "date": "2021-11-06",
+      "block": 13561767,
+      "supply": 1090212
+    },
+    {
+      "date": "2021-12-04",
+      "block": 13738585,
+      "supply": 1110991
+    },
+    {
+      "date": "2022-01-01",
+      "block": 13918256,
+      "supply": 1125547
+    },
+    {
+      "date": "2022-01-29",
+      "block": 14099410,
+      "supply": 1293766
+    },
+    {
+      "date": "2022-02-26",
+      "block": 14280423,
+      "supply": 1361451
+    },
+    {
+      "date": "2022-03-26",
+      "block": 14460599,
+      "supply": 1425157
+    },
+    {
+      "date": "2022-04-23",
+      "block": 14639826,
+      "supply": 1482580
+    },
+    {
+      "date": "2022-05-21",
+      "block": 14816065,
+      "supply": 1517418
+    },
+    {
+      "date": "2022-06-18",
+      "block": 14983832,
+      "supply": 1588755
+    },
+    {
+      "date": "2022-07-16",
+      "block": 15152450,
+      "supply": 1601832
+    },
+    {
+      "date": "2022-08-13",
+      "block": 15332183,
+      "supply": 1699105
+    },
+    {
+      "date": "2022-09-10",
+      "block": 15507617,
+      "supply": 1733360
+    },
+    {
+      "date": "2022-10-08",
+      "block": 15701967,
+      "supply": 1780361
+    },
+    {
+      "date": "2022-11-05",
+      "block": 15902414,
+      "supply": 1792051
+    },
+    {
+      "date": "2022-12-03",
+      "block": 16102885,
+      "supply": 1844073
+    },
+    {
+      "date": "2022-12-31",
+      "block": 16303341,
+      "supply": 1889182
+    },
+    {
+      "date": "2023-01-28",
+      "block": 16503907,
+      "supply": 1933438
+    },
+    {
+      "date": "2023-02-25",
+      "block": 16703910,
+      "supply": 1983884
+    },
+    {
+      "date": "2023-03-25",
+      "block": 16903083,
+      "supply": 2024344
+    },
+    {
+      "date": "2023-04-22",
+      "block": 17100487,
+      "supply": 2057123
+    },
+    {
+      "date": "2023-05-20",
+      "block": 17299244,
+      "supply": 2118215
+    },
+    {
+      "date": "2023-06-17",
+      "block": 17498128,
+      "supply": 2151543
+    },
+    {
+      "date": "2023-07-15",
+      "block": 17697406,
+      "supply": 2186687
+    },
+    {
+      "date": "2023-08-12",
+      "block": 17897386,
+      "supply": 2210880
+    },
+    {
+      "date": "2023-09-09",
+      "block": 18097443,
+      "supply": 2217477
+    },
+    {
+      "date": "2023-10-07",
+      "block": 18297205,
+      "supply": 2261867
+    },
+    {
+      "date": "2023-11-04",
+      "block": 18497274,
+      "supply": 2283295
+    },
+    {
+      "date": "2023-12-02",
+      "block": 18697315,
+      "supply": 2306256
+    },
+    {
+      "date": "2023-12-30",
+      "block": 18896943,
+      "supply": 2322444
+    },
+    {
+      "date": "2024-01-27",
+      "block": 19096521,
+      "supply": 2341775
+    },
+    {
+      "date": "2024-02-24",
+      "block": 19296047,
+      "supply": 2393203
+    },
+    {
+      "date": "2024-03-23",
+      "block": 19495902,
+      "supply": 2411145
+    },
+    {
+      "date": "2024-04-20",
+      "block": 19695227,
+      "supply": 2428204
+    },
+    {
+      "date": "2024-05-18",
+      "block": 19895429,
+      "supply": 2433894
+    },
+    {
+      "date": "2024-06-15",
+      "block": 20095790,
+      "supply": 2435918
+    },
+    {
+      "date": "2024-07-13",
+      "block": 20296181,
+      "supply": 2453852
+    },
+    {
+      "date": "2024-08-10",
+      "block": 20496807,
+      "supply": 2463854
+    },
+    {
+      "date": "2024-09-07",
+      "block": 20697314,
+      "supply": 2475580
+    },
+    {
+      "date": "2024-10-05",
+      "block": 20897930,
+      "supply": 2477637
+    },
+    {
+      "date": "2024-11-02",
+      "block": 21098559,
+      "supply": 2478878
+    },
+    {
+      "date": "2024-11-30",
+      "block": 21299092,
+      "supply": 2503463
+    },
+    {
+      "date": "2024-12-28",
+      "block": 21499559,
+      "supply": 2505261
+    },
+    {
+      "date": "2025-01-25",
+      "block": 21700118,
+      "supply": 2523021
+    },
+    {
+      "date": "2025-02-22",
+      "block": 21900473,
+      "supply": 2526940
+    },
+    {
+      "date": "2025-03-22",
+      "block": 22101018,
+      "supply": 2529764
+    },
+    {
+      "date": "2025-04-19",
+      "block": 22301648,
+      "supply": 2549643
+    },
+    {
+      "date": "2025-05-17",
+      "block": 22501361,
+      "supply": 2551369
+    },
+    {
+      "date": "2025-06-14",
+      "block": 22701389,
+      "supply": 2569165
+    },
+    {
+      "date": "2025-07-12",
+      "block": 22901682,
+      "supply": 2570540
+    },
+    {
+      "date": "2025-08-09",
+      "block": 23102094,
+      "supply": 2576358
+    },
+    {
+      "date": "2025-09-06",
+      "block": 23302659,
+      "supply": 2600728
+    },
+    {
+      "date": "2025-10-04",
+      "block": 23503010,
+      "supply": 2611322
+    },
+    {
+      "date": "2025-11-01",
+      "block": 23703086,
+      "supply": 2614419
+    },
+    {
+      "date": "2025-11-29",
+      "block": 23902921,
+      "supply": 2618322
+    },
+    {
+      "date": "2025-12-27",
+      "block": 24102561,
+      "supply": 2619556
+    },
+    {
+      "date": "2026-01-24",
+      "block": 24303250,
+      "supply": 2621160
+    },
+    {
+      "date": "2026-02-21",
+      "block": 24503836,
+      "supply": 2623105
+    },
+    {
+      "date": "2026-03-21",
+      "block": 24704476,
+      "supply": 2624570
+    },
+    {
+      "date": "2026-04-18",
+      "block": 24905347,
+      "supply": 2626510
+    },
+    {
+      "date": "2026-05-16",
+      "block": 25106324,
+      "supply": 2680297
+    },
+    {
+      "date": "2026-06-13",
+      "block": 25307151,
+      "supply": 2685705
+    },
+    {
+      "date": "2026-07-11",
+      "block": 25507969,
+      "supply": 2688374
+    },
+    {
+      "date": "2026-08-08",
+      "block": 25708838,
+      "supply": 2689696
+    },
+    {
+      "date": "2026-09-05",
+      "block": 25909724,
+      "supply": 2721753
+    },
+    {
+      "date": "2026-10-03",
+      "block": 26110405,
+      "supply": 2726189
+    },
+    {
+      "date": "2026-10-31",
+      "block": 26311340,
+      "supply": 2727708
+    },
+    {
+      "date": "2026-11-28",
+      "block": 26512319,
+      "supply": 2730421
+    },
+    {
+      "date": "2026-12-01",
+      "block": 26532958,
+      "supply": 2730436
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+/* Doors: the three panels on the front page of the user docs. */
+
+/* The layout answers to the width of the column it sits in, not the window:
+   the same window gives a narrower column when the contents list is showing. */
+.shell {
+  container-type: inline-size;
+  margin: 2.5rem 0 3rem;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Five rows shared by all three panels (head, title, body, facts, links),
+     so the same part starts at the same height in each. */
+  grid-template-rows: repeat(5, auto);
+  /* A full frame. With rules on the top and bottom only, the first panel's
+     text sits a padding's width in from the page text for no visible reason. */
+  border: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.42);
+}
+
+.door {
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-content: start;
+  /* The same inset on all four sides. */
+  padding: 1.75rem;
+  transition: background-color 0.4s ease;
+}
+
+/* The divider takes its pixel out of the padding, so the text in every panel
+   starts the same distance from the panel's edge. */
+.door + .door {
+  padding-left: calc(1.75rem - 1px);
+  border-left: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.16);
+}
+
+/* A rule that runs across the top of the panel under the pointer. */
+.door::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--b-mark, #f5c09a);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door:hover,
+.door:focus-within {
+  background-color: rgba(var(--alx-line-rgb, 245, 192, 154), 0.045);
+}
+
+.door:hover::before,
+.door:focus-within::before {
+  transform: scaleX(1);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--alx-muted, #9aa0aa);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.count em {
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.door .title {
+  margin: 0 0 0.75rem;
+  color: var(--alx-text, #e8e8ea);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.body {
+  margin: 0 0 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.facts {
+  margin: 0 0 1.5rem;
+  border-top: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.16);
+}
+
+.facts {
+  align-self: start;
+}
+
+.facts div {
+  padding: 0.5625rem 0;
+  border-bottom: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.16);
+}
+
+.facts dt {
+  color: var(--alx-muted, #9aa0aa);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Two buttons side by side, equal width, on a row shared by all three
+   panels, so they line up across the page. */
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-self: end;
+}
+
+.links :global(.button) {
+  margin: 0;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* A column too narrow for three panels: one per row. */
+@container (max-width: 44rem) {
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .door {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .door + .door {
+    padding-left: 1.75rem;
+    border-left: 0;
+    border-top: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.16);
+  }
+
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 10rem));
+  }
+}

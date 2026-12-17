@@ -1,19 +1,27 @@
+/* One grid, two shared rows (label, value), so every value starts at the same
+   height even when one label runs to a second line. */
 .strip {
-  display: flex;
-  align-items: stretch;
-  border: 1px solid rgba(245, 192, 154, 0.18);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  border: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.18);
   border-radius: 8px;
-  background-color: #141618;
+  background-color: var(--alx-surface, #141618);
   overflow: hidden;
   margin: 1.25rem 0;
 }
 
 .stat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
   gap: 0.3rem;
   padding: 1rem 1.25rem;
+}
+
+.stat:not(:first-child) {
+  border-left: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.12);
 }
 
 .label {
@@ -21,29 +29,78 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
-  color: #f5c09a;
+  color: var(--alx-accent, #f5c09a);
 }
 
 .value {
   font-size: 0.85rem;
-  color: rgba(232, 232, 234, 0.75);
+  color: rgba(var(--alx-text-rgb, 232, 232, 234), 0.75);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
+/* Five or more facts: one row each, the name at the left and the value beside
+   it, so no value is squeezed into a narrow column. */
+/* Overrides name both classes (.strip.rows, not .rows). The production CSS
+   minifier merges rules that share a declaration and can move a single-class
+   override ahead of the rule it overrides; the higher specificity keeps it
+   winning wherever it lands. */
+.strip.rows {
+  display: block;
+}
+
+.strip.rows .stat {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 0.75rem 1.25rem;
+}
+
+.strip.rows .stat:not(:first-child) {
+  border-left: 0;
+  border-top: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.12);
+}
+
+/* Five or more facts, three to a line (columns={3}). Each stat is followed by
+   a hidden divider, so the first stat of a line is child 1, 7, 13. */
+.strip.cols3 {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+}
+
+/* Each stat spans a label row and a value row shared with the two beside it,
+   so the values line up when one label runs to a second line. */
+.strip.cols3 .stat {
+  grid-row: span 2;
+}
+
+.strip.cols3 .stat:nth-child(n + 7) {
+  border-top: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.12);
+}
+
+/* The rule between items is the item's own border. */
 .divider {
-  width: 1px;
-  background: rgba(245, 192, 154, 0.12);
-  flex-shrink: 0;
+  display: none;
 }
 
 /* Stack vertically on narrow screens */
 @media (max-width: 600px) {
   .strip {
-    flex-direction: column;
+    display: block;
   }
 
-  .divider {
-    width: auto;
-    height: 1px;
+  .stat,
+  .strip.rows .stat {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+  }
+
+  .stat:not(:first-child) {
+    border-left: 0;
+    border-top: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.12);
   }
 }
