@@ -25,7 +25,7 @@ The whole sequence runs in one transaction, routed through Enso:
 6. Repay the flashloan.
 7. Keep what remains in your position as collateral.
 
-Each alAsset clears a full unit of debt but cost less than 1.00, so the flashloan is smaller than the debt it clears. The difference stays in your position as collateral. Click **View transaction details** in the confirmation window to see these steps with the quoted amounts.
+Each alAsset clears a full unit of debt but costs less than 1.00, so the flashloan is smaller than the debt it clears. The difference stays in your position as collateral. Click **View transaction details** in the confirmation window to see these steps with the quoted amounts.
 
 ## Loan cost
 
