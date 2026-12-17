@@ -1,5 +1,4 @@
 ---
-description: "PermissionedProxy is a minimal access-control contract."
 sidebar_position: 6
 hide_title: true
 title: PermissionedProxy

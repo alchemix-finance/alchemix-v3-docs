@@ -1,5 +1,4 @@
 ---
-description: "AlchemistCurator is the governance and configuration contract for MYT vaults."
 sidebar_position: 5
 hide_title: true
 title: AlchemistCurator
@@ -14,20 +13,6 @@ import PageBanner from "@site/src/components/PageBanner";
 AlchemistCurator is the governance and configuration contract for MYT vaults. Operators register or remove strategy adapters for a given MYT. The admin adjusts their absolute and relative caps and submits vault-level settings such as allocator permissions, the force-deallocate penalty, and the performance fee. In short, it defines which strategies exist within the MYT and how much capital each can hold. The `onlyOperator` check reads the `operators` mapping only, so the admin can call operator functions only if it is also enabled as an operator.
 
 **Note:** AlchemistCurator inherits from PermissionedProxy, which provides it's access control system for operator roles, and the selector allowlist used to control which calls can be forwarded. The admin role is set using the same pending/accept admin system as the Alchemist and is inherited from PermissionedProxy. For details on the operator role and logic, see PermissionedProxy.
-
-Step 1 queues a change through the vault's timelock. Step 2 executes it.
-
-| Change | Step 1 | Step 2 |
-|---|---|---|
-| Add a strategy | <span>[`submitSetStrategy`](#OperatorActions_submitSetStrategy) (operator)</span> | <span>[`setStrategy`](#OperatorActions_setStrategy) (operator)</span> |
-| Remove a strategy | <span>[`submitRemoveStrategy`](#OperatorActions_submitRemoveStrategy) (operator)</span> | <span>[`removeStrategy`](#OperatorActions_removeStrategy) (operator)</span> |
-| Raise an absolute cap | <span>[`submitIncreaseAbsoluteCap`](#AdminActions_submitIncreaseAbsoluteCap) (admin)</span> | <span>[`increaseAbsoluteCap`](#AdminActions_increaseAbsoluteCap) (admin)</span> |
-| Raise a relative cap | <span>[`submitIncreaseRelativeCap`](#AdminActions_submitIncreaseRelativeCap) (admin)</span> | <span>[`increaseRelativeCap`](#AdminActions_increaseRelativeCap) (admin)</span> |
-| Lower a cap | <span>[`decreaseAbsoluteCap`](#AdminActions_decreaseAbsoluteCap) or [`decreaseRelativeCap`](#AdminActions_decreaseRelativeCap) (admin), immediately</span> | None |
-| Allocator permission | <span>[`submitSetAllocator`](#AdminActions_submitSetAllocator) (admin)</span> | <span>`setIsAllocator` on the MYT vault (anyone)</span> |
-| Force-deallocate penalty | <span>[`submitSetForceDeallocatePenalty`](#AdminActions_submitSetForceDeallocatePenalty) (admin)</span> | <span>`setForceDeallocatePenalty` on the MYT vault (anyone)</span> |
-| Performance fee | <span>[`submitSetPerformanceFee`](#AdminActions_submitSetPerformanceFee) (admin)</span> | <span>`setPerformanceFee` on the MYT vault (anyone)</span> |
-| Performance fee recipient | <span>[`submitSetPerformanceFeeRecipient`](#AdminActions_submitSetPerformanceFeeRecipient) (admin)</span> | <span>`setPerformanceFeeRecipient` on the MYT vault (anyone)</span> |
 
 ## Variables
 

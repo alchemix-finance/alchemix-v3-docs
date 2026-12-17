@@ -2,9 +2,9 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  border: 1px solid rgba(var(--alx-line-rgb, 245, 192, 154), 0.18);
+  border: 1px solid rgba(245, 192, 154, 0.18);
   border-radius: 8px;
-  background-color: rgba(var(--alx-line-rgb, 245, 192, 154), 0.08); /* gap colour */
+  background-color: rgba(245, 192, 154, 0.08); /* gap colour */
   overflow: hidden;
   margin: 1.25rem 0;
 }
@@ -14,7 +14,7 @@
   flex-direction: column;
   gap: 0.45rem;
   padding: 1.25rem;
-  background-color: var(--alx-surface, #141618);
+  background-color: #141618;
 }
 
 .cardLink {
@@ -24,7 +24,7 @@
 }
 
 .cardLink:hover {
-  background-color: var(--alx-surface-2, #1c1e21);
+  background-color: #1c1e21;
   text-decoration: none;
 }
 
@@ -39,20 +39,20 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--alx-accent, #f5c09a);
+  color: #f5c09a;
 }
 
 .title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--alx-accent, #f5c09a);
+  color: #f5c09a;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
 .body {
   font-size: 0.85rem;
-  color: rgba(var(--alx-text-rgb, 232, 232, 234), 0.75);
+  color: rgba(232, 232, 234, 0.75);
   line-height: 1.55;
   margin: 0;
 }

@@ -1,15 +1,4 @@
-/**
- * User docs, grouped by what the reader came to do. The groups and their
- * order follow the app's own navigation (Earn, Borrow), so a page sits under
- * the name the reader just clicked in the app.
- *
- * Inside a group the concept comes first and the guide for it follows.
- *
- * The folder a page lives in is its group, so the URL matches the sidebar:
- * /user/earn/..., /user/borrow/..., /user/protocol/..., /user/trust/...
- *
- * @type {import('@docusaurus/plugin-content-docs').SidebarsConfig}
- */
+/** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 module.exports = {
   tutorialSidebar: [
     {
@@ -25,38 +14,42 @@ module.exports = {
     },
     {
       type: "category",
-      label: "Earn",
-      className: "sidebarBold",
-      collapsed: false,
-      items: [
-        "earn/mix-yield-token",
-        "earn/mixed-yield",
-        "earn/transmuter",
-        "earn/fixed-yield",
-        "earn/ecosystem-vaults",
-      ],
-    },
-    {
-      type: "category",
-      label: "Borrow",
-      className: "sidebarBold",
-      collapsed: false,
-      items: [
-        "borrow/self-repaying-loans",
-        "borrow/take-a-loan",
-        "borrow/repay",
-        "borrow/flash-repay",
-        "borrow/withdraw",
-        "borrow/redemption-rate",
-        "borrow/liquidations",
-      ],
-    },
-    {
-      type: "category",
-      label: "Protocol",
+      label: "What Is Alchemix",
       className: "sidebarBold",
       collapsed: true,
-      items: ["protocol/alassets", "protocol/peg", "protocol/fees"],
+      items: [
+        "concepts/alAssets",
+        "concepts/myt-and-yield",
+        "concepts/self-repaying-loans",
+      ],
+    },
+    {
+      type: "category",
+      label: "How It Works",
+      className: "sidebarBold",
+      collapsed: true,
+      items: [
+        "concepts/liquidations",
+        "concepts/transmuter",
+        "concepts/redemption-rate",
+        "concepts/fees",
+        "concepts/how-peg-is-maintained",
+      ],
+    },
+    {
+      type: "category",
+      label: "Tutorials",
+      className: "sidebarBold",
+      collapsed: true,
+      items: [
+        "tutorials/use-passive-myt",
+        // "tutorials/deposit-and-borrow", // hidden: superseded by "Take a Loan" (borrowing-in-alchemix)
+        "tutorials/borrowing-in-alchemix",
+        "tutorials/repay-loan",
+        "tutorials/withdraw",
+        "tutorials/redeem-alassets",
+        "tutorials/ecosystem-vaults",
+      ],
     },
     {
       type: "category",
@@ -64,9 +57,8 @@ module.exports = {
       className: "sidebarBold",
       collapsed: true,
       items: [
-        "trust/risks",
-        "trust/security",
-        "trust/financial-reports",
+        "safety/risk-considerations",
+        "safety/security",
       ],
     },
     "faq",
@@ -79,7 +71,7 @@ module.exports = {
       items: [
         {
           type: "doc",
-          id: "resources/links",
+          id: "links",
           label: "Links & Resources",
         },
         {
@@ -89,12 +81,22 @@ module.exports = {
         },
         {
           type: "doc",
-          id: "resources/marketing-material",
+          id: "financial-reports",
+          label: "Financial Reports",
+        },
+        {
+          type: "doc",
+          id: "independent-research",
+          label: "Independent Research",
+        },
+        {
+          type: "doc",
+          id: "marketing-material",
           label: "Marketing Material",
         },
         {
           type: "doc",
-          id: "resources/v3-migration",
+          id: "v3-migration",
           label: "V3 Migration & Mana",
         },
       ],

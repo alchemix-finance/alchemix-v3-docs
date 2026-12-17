@@ -369,16 +369,6 @@ Each Transmuter takes one synthetic debt asset (alAsset) and is associated with 
   - `PositionNotFound()` - if no position exists for `id`
   - `PrematureClaim()` - if claiming in the same block the position was opened
   - `CallerNotOwner()` - if the message sender does not own the position
-
-A claim splits `position.amount` into these parts. Both fees go to `protocolFeeReceiver`.
-
-| Part of `position.amount` | Paid out as | Fee |
-|---|---|---|
-| Vested, scaled down only when `badDebtRatio` exceeds `1e18` | <span>Yield tokens already held, then yield tokens from `alchemist.redeem()`</span> | <span>`transmutationFee`, taken from `distributable`</span> |
-| Unvested | Synthetics returned to the claimant | `exitFee` |
-| Shortfall (vested value the yield tokens cannot cover) | Synthetics returned to the claimant | None |
-| The rest: `position.amount - (syntheticReturned + syntheticFee)` | <span>Burned, and `alchemist.reduceSyntheticsIssued()` is called</span> | None |
-
 </details>
 <details id="UserActions_acceptAdmin">
   <summary>acceptAdmin()</summary>

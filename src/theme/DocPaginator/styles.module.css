@@ -1,6 +1,0 @@
-/* The row above the previous and next links. */
-.tools {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 2rem;
-}

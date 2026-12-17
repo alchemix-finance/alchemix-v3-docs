@@ -101,19 +101,24 @@ const CHAINS = {
 };
 
 // Confirmed on-chain values (fractions of 1). Used as seed + fallback.
-// All values checked against the contracts on 2026-12-15.
+// Re-verified 2026-09-02: exitFee() is 100 bps on Ethereum and Optimism and
+// 250 bps on Arbitrum, for both the alETH and alUSD transmuters.
+// Re-verified 2026-09-15: liquidatorFee() is 150 bps on every Alchemist;
+// performanceFee() is 5% on the Ethereum alETH MYT and 15% on the other five.
+// Base read 2026-09-24: protocolFee() 10 bps, exitFee() 100 bps and
+// performanceFee() 17.5%, which differ from the other chains.
 const FALLBACK = {
   ethereum: {
     eth: { redemption: 0.0025, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.05 },
     usdc: { redemption: 0.0025, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.15 },
   },
   optimism: {
-    eth: { redemption: 0.0001, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.15 },
-    usdc: { redemption: 0.0001, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.15 },
+    eth: { redemption: 0.0025, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.15 },
+    usdc: { redemption: 0.0025, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.15 },
   },
   arbitrum: {
-    eth: { redemption: 0.0001, liquidator: 0.015, transmuter: 0, earlyExit: 0.025, myt: 0.15 },
-    usdc: { redemption: 0.0001, liquidator: 0.015, transmuter: 0, earlyExit: 0.025, myt: 0.15 },
+    eth: { redemption: 0.0025, liquidator: 0.015, transmuter: 0, earlyExit: 0.025, myt: 0.15 },
+    usdc: { redemption: 0.0025, liquidator: 0.015, transmuter: 0, earlyExit: 0.025, myt: 0.15 },
   },
   base: {
     usdc: { redemption: 0.001, liquidator: 0.015, transmuter: 0, earlyExit: 0.01, myt: 0.175 },
@@ -124,85 +129,20 @@ function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
-// ─── Reads ───
-// Every eth_call goes through readCall, which keeps one promise per
-// (chain, contract, selector) for the page session: a value is fetched at most
-// once per load however many components ask for it. Calls made in the same
-// tick on one chain go out as one JSON-RPC batch (one HTTP request), so a page
-// never fires dozens of requests at a public RPC. If an RPC refuses the batch
-// or a call in it, the calls left over move on to the next RPC.
-
-const _calls = new Map(); // key -> Promise<BigInt | null>
-const _values = new Map(); // key -> BigInt | null, once settled
-const _queues = {}; // chain -> [{ key, to, data, resolve }]
-
-const callKey = (chain, to, data) => `${chain}|${to.toLowerCase()}|${data}`;
-
-// mainnet.optimism.io refuses batches over 10 calls (HTTP 413), and
-// mainnet.base.org counts each call toward 25 a second.
-const BATCH_MAX = 10;
-
-function flush(chain) {
-  const queued = _queues[chain] || [];
-  _queues[chain] = [];
-  for (let i = 0; i < queued.length; i += BATCH_MAX) sendBatch(chain, queued.slice(i, i + BATCH_MAX));
-}
-
-async function sendBatch(chain, calls) {
-  let pending = calls;
-  for (const rpc of CHAINS[chain].rpcs) {
-    if (!pending.length) break;
-    const batch = pending.map((c, i) => ({ jsonrpc: "2.0", id: i, method: "eth_call", params: [{ to: c.to, data: c.data }, "latest"] }));
+async function ethCall(rpcs, to, data) {
+  const body = JSON.stringify({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "eth_call",
+    params: [{ to, data }, "latest"],
+  });
+  for (const rpc of rpcs) {
     try {
       const res = await fetch(rpc, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(batch.length === 1 ? batch[0] : batch),
+        body,
       });
-      if (!res.ok) continue;
-      let json = await res.json();
-      if (!Array.isArray(json)) json = [json];
-      const byId = new Map(json.map((r) => [r?.id, r]));
-      const left = [];
-      pending.forEach((c, i) => {
-        const r = byId.get(i);
-        if (r && !r.error && r.result && r.result !== "0x") c.resolve(BigInt(r.result));
-        else left.push(c);
-      });
-      pending = left;
-    } catch (e) {
-      continue;
-    }
-  }
-  pending.forEach((c) => c.resolve(null));
-}
-
-/** One eth_call, deduped and cached for the page session. Resolves to a BigInt or null. */
-function readCall(chain, to, data) {
-  const key = callKey(chain, to, data);
-  if (!_calls.has(key)) {
-    const p = new Promise((resolve) => {
-      if (!_queues[chain]) _queues[chain] = [];
-      _queues[chain].push({ to, data, resolve });
-      if (_queues[chain].length === 1) setTimeout(() => flush(chain), 0);
-    }).then((v) => {
-      _values.set(key, v);
-      return v;
-    });
-    _calls.set(key, p);
-  }
-  return _calls.get(key);
-}
-
-// Kept for callers that pass an RPC list. A list that belongs to a chain in
-// CHAINS shares the cache above; any other list is read directly.
-async function ethCall(rpcs, to, data) {
-  const chain = Object.keys(CHAINS).find((c) => CHAINS[c].rpcs === rpcs);
-  if (chain) return readCall(chain, to, data);
-  const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to, data }, "latest"] });
-  for (const rpc of rpcs) {
-    try {
-      const res = await fetch(rpc, { method: "POST", headers: { "Content-Type": "application/json" }, body });
       if (!res.ok) continue;
       const json = await res.json();
       if (json.error || !json.result || json.result === "0x") continue;
@@ -217,93 +157,58 @@ async function ethCall(rpcs, to, data) {
 const bps = (v) => (v == null ? null : Number(v) / 10000);
 const wad = (v) => (v == null ? null : Number(v) / 1e18);
 
-// Every market, as [chain, asset] pairs.
-const ALL_MARKETS = Object.entries(CHAINS).flatMap(([chain, cfg]) => Object.keys(cfg.assets).map((asset) => [chain, asset]));
-
-/**
- * Reads named values for some markets, each through readCall.
- *   spec     { name: [contract ("alchemist" | "transmuter" | "myt"), selector, decode] }
- *   markets  [[chain, asset]]
- * Returns { [chain]: { [asset]: { [name]: value | null } } } plus `settled`
- * (true once every read has answered, live or not). A value read before (by
- * any component) is there on the first render.
- */
-function snapshot(spec, markets) {
-  const out = {};
-  let settled = true;
-  for (const [chain, asset] of markets) {
-    const addrs = CHAINS[chain]?.assets?.[asset];
-    if (!addrs) continue;
-    if (!out[chain]) out[chain] = {};
-    const cell = {};
-    for (const [name, [contract, sel, decode]] of Object.entries(spec)) {
-      const key = callKey(chain, addrs[contract], sel);
-      if (_values.has(key)) cell[name] = decode(_values.get(key));
-      else {
-        cell[name] = null;
-        settled = false;
-      }
-    }
-    out[chain][asset] = cell;
-  }
-  return { values: out, settled };
-}
-
-export function useChainReads(spec, markets = ALL_MARKETS) {
-  const marketKey = markets.map((m) => m.join(":")).join(",");
-  const specKey = Object.values(spec).map((s) => s[1]).join(",");
-  const [state, setState] = useState(() => snapshot(spec, markets));
-  useEffect(() => {
-    let active = true;
-    const now = snapshot(spec, markets);
-    setState(now);
-    if (now.settled) return undefined;
-    const reads = [];
-    for (const [chain, asset] of markets) {
-      const addrs = CHAINS[chain]?.assets?.[asset];
-      if (!addrs) continue;
-      for (const [contract, sel] of Object.values(spec)) reads.push(readCall(chain, addrs[contract], sel));
-    }
-    Promise.all(reads).then(() => {
-      if (active) setState(snapshot(spec, markets));
-    });
-    return () => {
-      active = false;
-    };
-  }, [marketKey, specKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  return state;
-}
-
-const FEE_SPEC = {
-  redemption: ["alchemist", SELECTORS.protocolFee, bps],
-  liquidator: ["alchemist", SELECTORS.liquidatorFee, bps],
-  transmuter: ["transmuter", SELECTORS.transmutationFee, bps],
-  earlyExit: ["transmuter", SELECTORS.exitFee, bps],
-  myt: ["myt", SELECTORS.performanceFee, wad],
-};
-
-/** Every market on one chain, as [chain, asset] pairs. */
-export const marketsOf = (chain) => ALL_MARKETS.filter(([c]) => c === chain);
-
-/**
- * The fee table, FALLBACK with live reads laid over it.
- *   useAlchemixFees()                                         every market, every fee
- *   useAlchemixFees({ markets: [["base", "usdc"]], metrics: ["redemption"] })   only those reads
- * The returned object always has every chain and market (unread values keep
- * their FALLBACK), so callers can index it the same way either way.
- */
-export function useAlchemixFees({ markets = ALL_MARKETS, metrics } = {}) {
-  const spec = metrics ? Object.fromEntries(metrics.filter((m) => FEE_SPEC[m]).map((m) => [m, FEE_SPEC[m]])) : FEE_SPEC;
-  const { values } = useChainReads(spec, markets);
+async function fetchFees() {
   const out = clone(FALLBACK);
-  for (const [chain, assets] of Object.entries(values)) {
-    for (const [asset, cell] of Object.entries(assets)) {
-      for (const [name, v] of Object.entries(cell)) if (v != null) out[chain][asset][name] = v;
-    }
-  }
+  await Promise.all(
+    Object.entries(CHAINS).map(async ([chain, cfg]) => {
+      await Promise.all(
+        Object.entries(cfg.assets).map(async ([asset, addrs]) => {
+          const [redemption, liquidator, transmuter, earlyExit, myt] = await Promise.all([
+            ethCall(cfg.rpcs, addrs.alchemist, SELECTORS.protocolFee).then(bps),
+            ethCall(cfg.rpcs, addrs.alchemist, SELECTORS.liquidatorFee).then(bps),
+            ethCall(cfg.rpcs, addrs.transmuter, SELECTORS.transmutationFee).then(bps),
+            ethCall(cfg.rpcs, addrs.transmuter, SELECTORS.exitFee).then(bps),
+            ethCall(cfg.rpcs, addrs.myt, SELECTORS.performanceFee).then(wad),
+          ]);
+          const cell = out[chain][asset];
+          if (redemption != null) cell.redemption = redemption;
+          if (liquidator != null) cell.liquidator = liquidator;
+          if (transmuter != null) cell.transmuter = transmuter;
+          if (earlyExit != null) cell.earlyExit = earlyExit;
+          if (myt != null) cell.myt = myt;
+        })
+      );
+    })
+  );
   return out;
 }
 
-// CHAINS, ethCall and readCall are shared with src/components/Explainers/useChainParams.js,
-// which reads the LTV bounds and Transmuter terms from the same contracts.
-export { FALLBACK, CHAINS, ethCall, readCall, FEE_SPEC, ALL_MARKETS, bps, wad };
+// Module-level cache shared by every component instance on the page.
+let _promise = null;
+let _cache = null;
+
+export function useAlchemixFees() {
+  const [fees, setFees] = useState(_cache ?? FALLBACK);
+
+  useEffect(() => {
+    if (_cache) {
+      setFees(_cache);
+      return;
+    }
+    if (!_promise) _promise = fetchFees();
+    let active = true;
+    _promise
+      .then((data) => {
+        _cache = data;
+        if (active) setFees(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return fees;
+}
+
+export { FALLBACK };

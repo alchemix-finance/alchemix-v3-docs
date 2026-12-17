@@ -6,6 +6,9 @@ description: "Quick reference for operating an MYT vault. Covers contract roles,
 ---
 
 import PageBanner from "@site/src/components/PageBanner";
+import IframeResizeListener from "@site/src/components/IframeResizeListener";
+
+<IframeResizeListener />
 
 <PageBanner title="MYT Operator Cheatsheet" />
 
@@ -31,38 +34,17 @@ Each layer has its own role system. Holding a role on one contract does **not** 
 | **v3 admin Safe** | MYT Owner · Curator Admin · Curator Operator · Allocator Admin · Allocator Operator · Strategy Owner (every adapter) |
 | **DAO treasury multisig** | MYT Sentinel · Alchemist Guardian · Protocol fee receiver |
 | **Seven individual contributor wallets** | Alchemist Guardian (every chain) |
-| **Two individual wallets** (`0xc2A9…0cde`, `0xD5D6…Ad14`) | MYT Sentinel (`0xc2A9…0cde` on the Ethereum ETH, Optimism USDC, Arbitrum ETH, and Arbitrum USDC MYTs; `0xD5D6…Ad14` on the Ethereum ETH MYT) |
+| **Two individual wallets** (`0xc2A9…0cde`, `0xD5D6…Ad14`) | MYT Sentinel (Ethereum ETH MYT only) |
 
 > **Note:** The admin Safe is **not** set as a direct Allocator on either MYT vault. Allocator-level MYT functions are called through the Allocator Contract: `allocate`, `deallocate`, the swap variants and `setLiquidityAdapter` by the admin or an operator, and `setMaxRate` by the admin. Only vault functions the Allocator does not wrap need [proxy forwarding](#proxy-forwarding).
 
-| Contract | Role | Can call |
-|---|---|---|
-| MYT Vault (Morpho V2) | Owner | <span>`setOwner`<br/>`setCurator`<br/>`setIsSentinel`<br/>`setName`<br/>`setSymbol`</span> |
-| MYT Vault | Curator (the Curator Contract) | <span>`submit`<br/>`revoke`<br/>`decreaseAbsoluteCap`<br/>`decreaseRelativeCap`</span> |
-| MYT Vault | Allocator (the Allocator Contract) | <span>`allocate`<br/>`deallocate`<br/>`setLiquidityAdapterAndData`<br/>`setMaxRate`</span> |
-| MYT Vault | Sentinel | <span>`deallocate`<br/>`decreaseAbsoluteCap`<br/>`decreaseRelativeCap`<br/>`revoke`</span> |
-| Curator Contract | Admin | <span>`submitIncreaseAbsoluteCap`<br/>then `increaseAbsoluteCap`<br/>`submitIncreaseRelativeCap`<br/>then `increaseRelativeCap`<br/>`decreaseAbsoluteCap`<br/>`decreaseRelativeCap`<br/>`submitSetAllocator`<br/>`submitSetForceDeallocatePenalty`<br/>`submitSetPerformanceFee`<br/>`submitSetPerformanceFeeRecipient`<br/>`setOperator`<br/>`setPermissionedCall`<br/>`transferAdminOwnerShip`</span> |
-| Curator Contract | Operator (multiple allowed) | <span>`submitSetStrategy`<br/>then `setStrategy`<br/>`submitRemoveStrategy`<br/>then `removeStrategy`<br/>`proxy`</span> |
-| Allocator Contract | Admin | <span>`allocate`<br/>`allocateWithSwap`<br/>`deallocate`<br/>`deallocateWithSwap`<br/>`deallocateWithUnwrapAndSwap`<br/>`setLiquidityAdapter`<br/>`setMaxRate`<br/>`setOperator`<br/>`setPermissionedCall`<br/>`transferAdminOwnerShip`</span> |
-| Allocator Contract | Operator (multiple allowed) | <span>`allocate`<br/>`allocateWithSwap`<br/>`deallocate`<br/>`deallocateWithSwap`<br/>`deallocateWithUnwrapAndSwap`<br/>`setLiquidityAdapter`<br/>`proxy`</span> |
-| MYT Strategy | Owner | <span>`setKillSwitch`<br/>`claimRewards`<br/>`setSlippageBPS`<br/>`withdrawToVault`<br/>`rescueTokens`<br/>`setRiskClass`<br/>`setAllowanceHolder`<br/>`setAdditionalIncentives`<br/>`claimWithdrawalQueue`<br/>`transferOwnership`</span> |
-| MYT Strategy | MYT Vault | <span>`allocate`<br/>`deallocate`</span> |
-| Strategy Classifier | Admin | <span>`setRiskClass`<br/>`assignStrategyRiskLevel`<br/>`transferOwnership`</span> |
-
-**Two-step:** a `submit*` call queues the change on the vault timelock, then the execution function runs it. Timelock is currently 0 but submit is still required.
-
-**Local risk caps:** on the Allocator Contract they bind operators only. The admin allocates up to the full cap limits.
+<iframe src="/diagrams/myt-operator-diagram.html" width="100%" height="1100" scrolling="no" style={{border:'none',display:'block'}} onLoad={(e)=>setTimeout(()=>{try{e.target.style.height=e.target.contentWindow.document.body.scrollHeight+'px'}catch(x){}},300)} />
 
 ---
 
 ## Allocation Flow
 
-| Step | Who does what |
-|---|---|
-| 1. KillSwitch is off | Strategy Owner calls `setKillSwitch(false)` on the MYT Strategy contract |
-| 2. Caps have room | Curator Admin raises the absolute or relative cap (submit, then execute). StrategyClassifier admin raises the risk-class cap |
-| 3. Route is enabled | Check which direct / swap paths are enabled for this strategy |
-| 4. Allocate | Allocator Admin or Operator calls `allocate` (direct route) or `allocateWithSwap` (swap route) on the Allocator Contract |
+<iframe src="/diagrams/allocation-flow.html" width="100%" height="860" scrolling="no" style={{border:'none',display:'block'}} onLoad={(e)=>setTimeout(()=>{try{e.target.style.height=e.target.contentWindow.document.body.scrollHeight+'px'}catch(x){}},150)} />
 
 ### Strategy Route Examples
 
@@ -99,15 +81,7 @@ The liquidity adapter is the default strategy the vault uses to service user dep
 
 ## Deallocation Flow
 
-Each route is called by the Allocator Admin or an Operator on the Allocator Contract. Deallocations bypass cap validation.
-
-| Allocator function | What the strategy does | `txData` |
-|---|---|---|
-| `deallocate` | Unwinds directly into the vault asset, with no DEX swap | None |
-| `deallocateWithSwap` | Sells the held token directly into the vault asset in one swap | <span>0x quote for held token → vault asset, `taker` = strategy address</span> |
-| `deallocateWithUnwrapAndSwap` | Unwraps the held token first, then swaps the intermediate token to the vault asset | <span>0x quote for intermediate token → vault asset. Set `minIntermediateOut` to the quote's `sellAmount`</span> |
-
-The strategy approves the 0x AllowanceHolder internally.
+<iframe src="/diagrams/deallocation-flow.html" width="100%" height="740" scrolling="no" style={{border:'none',display:'block'}} onLoad={(e)=>setTimeout(()=>{try{e.target.style.height=e.target.contentWindow.document.body.scrollHeight+'px'}catch(x){}},150)} />
 
 ---
 
