@@ -1,5 +1,4 @@
 ---
-description: "The base contract for holding vaults used to fulfill Alchemist obligations in the event that its own funds are not sufficient."
 sidebar_position: 4
 hide_title: true
 title: AbstractFeeVault

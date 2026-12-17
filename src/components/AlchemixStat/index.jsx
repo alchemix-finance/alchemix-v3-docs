@@ -18,7 +18,7 @@ const formatters = {
 
 export default function AlchemixStat({ name }) {
   const { stats, error } = useAlchemixStats();
-  if (error || !stats || stats[name] == null) return <span>–</span>;
+  if (error || !stats || stats[name] == null) return <span>—</span>;
   const fmt = formatters[name] ?? String;
   return <span>{fmt(stats[name])}</span>;
 }

@@ -1,5 +1,4 @@
 ---
-description: "A minimal ETH/WETH holding contract."
 sidebar_position: 6
 hide_title: true
 title: AlchemistETHVault

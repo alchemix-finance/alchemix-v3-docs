@@ -1,131 +1,95 @@
-/* The title plate: the page title over a hairline, with the Alchemix mark at
-   the right. Every page has one; a section's opening page has the large one
-   (.opener).
-
-   The mark is centered on the capitals of the title's last line and never
-   touches the rule: a mark standing on the rule reads as a collision. It is
-   about 3.5rem on a desktop with a 1.5px line, sized so its lines fall on the
-   screen's pixels (see Mark.jsx).
-
-   --title  the title's size
-   --k      whole pixels between the mark's upright lines, which sets its size
-   --line   the mark's line width in pixels
-   --size   the mark's width
-   --foot   from the foot of the title's box down to the rule
-   --gap    the least room between the title and the mark */
+/* ─────────────────────────────────────────────────────────
+   Corner geometry — adjust these variables to tune the look
+   ───────────────────────────────────────────────────────── */
 .banner {
-  --title: clamp(2.125rem, 4.4vw, 3rem);
-  --foot: 1.125rem;
-  --gap: 1.5rem;
-  --k: 18;
-  --line: 1.5;
-  /* The uprights are 20.2 of the drawing's 61.78 units apart. */
-  --size: calc(61.78px * var(--k) / 20.2);
-  /* From the foot of the title's box up to the mark's foot. The capitals are
-     0.68 of the title's size and the baseline is 0.21 of it above the box's
-     foot, so their middle is 0.55 up. */
-  --lift: calc(var(--title) * 0.55 - var(--size) / 2);
+  --cx:  1.8%;   /* horizontal inset from banner edge to corner dot  */
+  --cy:  11.6%;  /* = --cx × (1920÷297) → equal pixel overhang both axes */
+  --dot: 3px;    /* corner dot diameter */
+  --lc:  #878787; /* line colour */
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 297;
+  background-color: transparent;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--gap);
-  margin: 0.5rem 0 1.75rem;
-  padding: 1.25rem 0 var(--foot);
-  border-bottom: 1px solid var(--b-line-strong);
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
 }
 
-.opener {
-  --title: clamp(2.5rem, 5.4vw, 4rem);
-  --k: 25;
-  --foot: 1.5rem;
-  --gap: 2.5rem;
-  margin-bottom: 2.25rem;
-  padding-top: 4rem;
+/* ── Fill — bounded exactly by corner positions ── */
+.bg {
+  position: absolute;
+  top:    var(--cy);
+  bottom: var(--cy);
+  left:   var(--cx);
+  right:  var(--cx);
+  background:
+    radial-gradient(ellipse at center, rgba(245, 192, 154, 0.04), transparent 70%),
+    radial-gradient(ellipse at bottom left, #33332e, #141412);
+  opacity: 0.5;
+  z-index: 0;
 }
 
+/* ── Horizontal lines ── */
+.lineH {
+  position: absolute;
+  height: 1px;
+  left:  calc(var(--cx) - 12px);
+  right: calc(var(--cx) - 12px);
+  background: var(--lc);
+  z-index: 1;
+  pointer-events: none;
+  transform: scaleY(0.5);
+}
+.lineTop    { top:    calc(var(--cy) - 0.5px); }
+.lineBottom { bottom: calc(var(--cy) - 0.5px); }
+
+/* ── Vertical lines ── */
+.lineV {
+  position: absolute;
+  width: 1px;
+  top:    calc(var(--cy) - 12px);
+  bottom: calc(var(--cy) - 12px);
+  background: var(--lc);
+  z-index: 1;
+  pointer-events: none;
+  transform: scaleX(0.5);
+}
+.lineLeft  { left:  calc(var(--cx) - 0.5px); }
+.lineRight { right: calc(var(--cx) - 0.5px); }
+
+/* ── Corner dots — solid, centred on line intersections ── */
+.corner {
+  position: absolute;
+  width:  var(--dot);
+  height: var(--dot);
+  background-color: #888;
+  border-radius: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+.tl { top: var(--cy); left: var(--cx); }
+.tr { top: var(--cy); left: calc(100% - var(--cx)); }
+.bl { top: calc(100% - var(--cy)); left: var(--cx); }
+.br { top: calc(100% - var(--cy)); left: calc(100% - var(--cx)); }
+
+/* ── Title ── */
 .title {
-  display: block;
-  flex: 1 1 auto;
-  margin: 0;
-  padding: 0;
-  color: var(--b-ink);
-  font-family: var(--b-display);
-  font-size: var(--title);
+  font-family: "Beaufort Pro", "Cinzel", Georgia, serif;
+  font-weight: 300;
   font-style: normal;
   font-synthesis: none;
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  line-height: 1.04;
-  text-align: left;
-  /* A single word wider than a phone (a contract's name) breaks rather than
-     push the page sideways. */
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-/* The site's rule for a page's first h1 (two classes and a tag) would open a
-   25px gap under the title and set its size, so this one names the class
-   twice to win in any order. */
-.banner .title.title {
-  margin-bottom: 0;
-  font-size: var(--title);
-}
-
-.banner .mark {
-  flex: none;
-  width: var(--size);
-  height: var(--size);
-  margin-bottom: var(--lift);
-  overflow: visible;
-  fill: none;
-  /* Copper in dark mode, Coal in light. */
-  stroke: var(--b-logo, #f5c09a);
-  /* In the drawing's units, so the line is --line pixels at any size. */
-  stroke-width: calc(var(--line) * 20.2 / var(--k));
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The ring's face: the page's ground, flat, so the grain behind the page
-   does not show through the mark. */
-.mark .markFace {
-  fill: var(--b-ground);
-}
-
-/* The edge-softening filter is for the pale line on the dark page only. */
-:global(html[data-theme="light"]) .mark .markLines {
-  filter: none;
-}
-
-/* A laptop with the sidebar and the contents column leaves the article
-   narrow, so the large title comes down in size (and the mark with it). */
-@media (min-width: 997px) and (max-width: 1250px) {
-  .opener {
-    --title: 3rem;
-    --k: 20;
-    --gap: 2rem;
-    padding-top: 3.25rem;
-  }
-}
-
-@media (min-width: 997px) and (max-width: 1150px) {
-  .opener {
-    --title: 2.75rem;
-  }
-}
-
-@media (max-width: 720px) {
-  .banner {
-    --k: 11;
-    --foot: 0.75rem;
-    --gap: 1rem;
-    padding-top: 1rem;
-  }
-
-  .opener {
-    --k: 15;
-    --foot: 1rem;
-    --gap: 1.25rem;
-    padding-top: 2.25rem;
-  }
+  font-size: clamp(1rem, 2.6vw, 3.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.11;
+  color: #f5c09a;
+  text-shadow: 0 0 14px rgba(245, 192, 154, 0.12);
+  text-align: center;
+  padding: 0 6%;
+  position: relative;
+  z-index: 3;
 }

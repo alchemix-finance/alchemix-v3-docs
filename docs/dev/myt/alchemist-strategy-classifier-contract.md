@@ -1,5 +1,4 @@
 ---
-description: "This contract defines risk classes and their caps, and maps each strategy to a risk level."
 sidebar_position: 7
 hide_title: true
 title: AlchemistStrategyClassifier

@@ -12,20 +12,6 @@ Alchemix V3 uses a layered approach to access control, emergency response, and r
 
 ## Access control
 
-| Contract | Role | Can |
-|---|---|---|
-| Alchemist | Admin | Set protocol parameters (collateralization ratios, fees, contract references), set guardians, pause and unpause |
-| Alchemist | Guardian | Pause and unpause deposits and loans. Cannot change protocol parameters or access funds |
-| Transmuter | Admin | Set the deposit cap, fees, transmutation time, Alchemist and fee receiver. The Transmuter has no pause |
-| AlchemistCurator | Admin | Raise and lower caps. Manage operators and which selectors they can forward |
-| AlchemistCurator | Operator | <span>Add and remove strategies. Forward enabled calls with `proxy()`</span> |
-| AlchemistAllocator | Admin | Move funds between strategies, up to the full cap limits. Manage operators and which selectors they can forward |
-| AlchemistAllocator | Operator | <span>Move funds between strategies, within the local risk cap for each strategy. Forward enabled calls with `proxy()`</span> |
-| AlchemistStrategyClassifier | Admin | Set risk-class caps and each strategy's risk level |
-| MYTStrategy | Owner | Set the kill switch, adjust slippage tolerance, rescue stray tokens, claim rewards |
-| MYT vault | Sentinel | Deallocate, decrease caps, revoke a pending change |
-| Fee vaults | Authorized addresses | Withdraw |
-
 ### Alchemist
 
 The Alchemist uses a two-step admin transfer pattern (`setPendingAdmin` + `acceptAdmin`) to prevent accidental or malicious ownership transfers. Admin functions control protocol parameters like collateralization ratios, fees, and contract references. Guardians are a secondary role set by the admin. They can pause and unpause deposits and loans but cannot change protocol parameters or access funds.

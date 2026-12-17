@@ -1,42 +1,9 @@
 /**
- * Alchemix docs: the site's one stylesheet, on Infima and the Docusaurus
- * classic theme.
- *
- * The look is set on the two brand grays:
- *
- *   Coal     #1e1e1f   the dark ground, and the ink in light mode
- *   Feather  #d3d3d3   reversed-out panels and buttons in dark mode, panels in light mode
- *
- * Their tints:
- *   Coal    95% #29292a   90% #343435   85% #404041   80% #4b4b4c
- *           45% #9a9a9b   35% #b0b0b1
- *   Feather 60% #e4e4e4   40% #ededed
- *
- * Dark mode is Feather's lightest tint (#ededed) on Coal, 14.2:1. Light mode
- * is the same page reversed out, Coal on #ededed, 14.2:1.
- *
- * Three levels of text, far apart so the page does not read as one gray:
- * reading text and headings 14.2:1, secondary 7.7:1, tertiary 5.9:1. Every
- * color is Coal, Feather or a tint of one of them, and every text color
- * clears 4.5:1 on the ground it sits on.
- *
- * Copper marks what a reader can act on: the primary button, the chosen
- * option in a toggle, the handle of a figure's slider, the highlight on a
- * screenshot. In dark mode it also draws the logo, the link underline and the
- * current-page marker. As a thin line it has no contrast on Feather (1.2:1),
- * so in light mode the logo, underlines and markers are Coal, and copper
- * stays only where it is a fill with Coal type on it (10:1).
- *
- * Type: Beaufort sets two things, the page title (h1) and the section heads
- * (h2). Everything else, sub-heads, the lead, menus, labels, card titles and
- * numbers, is Montserrat, as in the header and the app.
- *
- * The mode is Docusaurus's own (html[data-theme]), set before the page paints.
- * The header and footer follow it. PLATES (code blocks and the interactive
- * widgets) stay Coal in light mode.
+ * Alchemix V3 Docs — Global Styles
+ * Built on Infima / Docusaurus classic theme.
  */
 
-/* ─── Fonts ─── */
+/* ─── Fonts ───────────────────────────────────────────── */
 
 @font-face {
   font-family: "Beaufort Pro";
@@ -118,216 +85,107 @@
   font-display: swap;
 }
 
-/* ─── Tokens ───
-   html[data-theme] matches in both modes and carries the dark values. The
-   second selector is PLATES: the blocks that stay dark inside a light page.
-   Light mode's values follow. The selectors carry html so they sit level with
-   Infima's own html[data-theme="dark"] variables and win by coming later. */
-html[data-theme],
-html[data-theme="light"]
-  :is(
-    .theme-code-block,
-    .markdown div[class*="wrap_"]
-  ) {
-  --b-ground: #1e1e1f; /* Coal */
-  --b-surface: #29292a;
-  --b-surface-2: #343435;
-  /* Text is Feather's lightest tint, 14.2:1 on Coal. Feather itself (11.1:1)
-     reads as gray on gray for body copy, so it is the secondary's neighbor. */
-  --b-ink: #ededed;
-  --b-hi: #ffffff;
-  /* Secondary text (menu, contents list, labels, table headers) and tertiary
-     text (breadcrumbs, captions), both tints of Coal, set well below the
-     reading text on purpose. */
-  --b-grey: #b0b0b1; /* Coal 35%, 7.7:1 on Coal */
-  --b-dim: #9a9a9b; /* Coal 45%, 5.9:1 on Coal */
-  --b-fg-rgb: 211, 211, 211;
-  --b-paper: #d3d3d3;
-  --b-paper-hi: #ededed;
-  --b-paper-ink: #1e1e1f;
-  --b-paper-ink-rgb: 30, 30, 31;
-  --b-mark: #f5c09a;
-  --b-mark-width: 1px;
-  --b-link-line: rgba(245, 192, 154, 0.7);
-  --b-logo: #f5c09a;
-  /* Copper as a fill, for the one thing to press or the place to click. Coal
-     type on it is 10:1 in both modes. Hover lifts it a step toward the page. */
-  --b-act: #f5c09a;
-  --b-act-hi: color-mix(in srgb, #f5c09a 82%, #ffffff);
-  --b-act-ink: #1e1e1f;
-  --b-act-edge: #f5c09a;
-  --b-wheel-filter: none;
-  /* The frame around the reading column: header and sidebar, darker than the
-     page so the content reads as a sheet set inside it. */
-  --b-chrome: #111112;
-  --ifm-menu-link-sublist-icon-filter: invert(1) brightness(0.72);
-  --ifm-breadcrumb-separator-filter: invert(1) brightness(0.6);
-  --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg fill="rgba(255, 255, 255, 0.5)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="16px" width="16px"><path d="M6.02945,10.20327a4.17382,4.17382,0,1,1,4.17382-4.17382A4.15609,4.15609,0,0,1,6.02945,10.20327Zm9.69195,4.2199L10.8989,9.59979A5.88021,5.88021,0,0,0,12.058,6.02856,6.00467,6.00467,0,1,0,9.59979,10.8989l4.82338,4.82338a.89729.89729,0,0,0,1.29912,0,.89749.89749,0,0,0-.00087-1.29909Z" /></svg>');
-}
-
-html[data-theme="light"] {
-  color-scheme: light;
-  /* The exact reverse of dark: Coal on Feather's lightest tint, 14.2:1.
-     Feather is the panel color here (callouts), 11.1:1 under Coal text. */
-  --b-ground: #ededed;
-  --b-surface: #e4e4e4;
-  --b-surface-2: #d3d3d3; /* Feather */
-  --b-ink: #1e1e1f; /* Coal */
-  --b-hi: #1e1e1f;
-  --b-grey: #4b4b4c; /* Coal 80%, 7.4:1 on the page */
-  --b-dim: #636364; /* 5.1:1 on the page */
-  --b-fg-rgb: 30, 30, 31;
-  --b-paper: #1e1e1f;
-  --b-paper-hi: #343435;
-  --b-paper-ink: #ededed;
-  --b-paper-ink-rgb: 237, 237, 237;
-  --b-mark: #1e1e1f;
-  --b-mark-width: 2px;
-  --b-link-line: rgba(30, 30, 31, 0.55);
-  --b-logo: #1e1e1f;
-  --b-act-hi: color-mix(in srgb, #f5c09a 88%, #1e1e1f);
-  /* A copper fill needs a Coal edge to hold its shape on the pale page. */
-  --b-act-edge: #1e1e1f;
-  --b-wheel-filter: invert(1);
-  --b-chrome: #dbdbdb; /* menu text 6.3:1 on it */
-  --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg fill="rgba(30, 30, 31, 0.6)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="16px" width="16px"><path d="M6.02945,10.20327a4.17382,4.17382,0,1,1,4.17382-4.17382A4.15609,4.15609,0,0,1,6.02945,10.20327Zm9.69195,4.2199L10.8989,9.59979A5.88021,5.88021,0,0,0,12.058,6.02856,6.00467,6.00467,0,1,0,9.59979,10.8989l4.82338,4.82338a.89729.89729,0,0,0,1.29912,0,.89749.89749,0,0,0-.00087-1.29909Z" /></svg>');
-  --ifm-menu-link-sublist-icon-filter: brightness(0.4);
-  --ifm-breadcrumb-separator-filter: none;
-}
-
-/* Everything derived from the tokens above. Declared on the page and on each
-   plate, so a plate resolves them against its own dark values. */
-html[data-theme],
-html[data-theme="light"]
-  :is(
-    .theme-code-block,
-    .markdown div[class*="wrap_"]
-  ) {
-  --b-body: var(--b-ink);
-  --b-line: rgba(var(--b-fg-rgb), 0.14);
-  --b-line-strong: rgba(var(--b-fg-rgb), 0.42);
-  --b-copper: #f5c09a;
-  --b-display: "Beaufort Pro", "Beaufort", Georgia, serif;
-
-  /* The docs components read these (see the var() fallbacks in their CSS). */
-  --alx-ground: var(--b-ground);
-  --alx-surface: var(--b-surface);
-  --alx-surface-2: var(--b-surface-2);
-  --alx-accent: var(--b-ink);
-  --alx-line-rgb: var(--b-fg-rgb);
-  --alx-text: var(--b-ink);
-  --alx-text-rgb: var(--b-fg-rgb);
-  --alx-muted: var(--b-grey);
-  --alx-frame-line: rgba(var(--b-fg-rgb), 0.3);
-
-  /* Infima */
+:root {
   --ifm-font-family-base:
     "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue",
     Arial, "Noto Sans", sans-serif;
+}
+
+/* ─── Light theme ─────────────────────────────────────── */
+:root {
+  --ifm-color-primary: #f5c09a;
+  --ifm-color-primary-dark: #f0a876;
+  --ifm-color-primary-darker: #eb9256;
+  --ifm-color-primary-darkest: #d9711e;
+  --ifm-color-primary-light: #f8d0b3;
+  --ifm-color-primary-lighter: #fbdfc8;
+  --ifm-color-primary-lightest: #fef2e8;
+
   --ifm-code-font-size: 95%;
-  --ifm-navbar-height: 4.5rem;
-  --ifm-color-primary: var(--b-ink);
-  --ifm-color-primary-dark: var(--b-ink);
-  --ifm-color-primary-darker: var(--b-ink);
-  --ifm-color-primary-darkest: var(--b-ink);
-  --ifm-color-primary-light: var(--b-hi);
-  --ifm-color-primary-lighter: var(--b-hi);
-  --ifm-color-primary-lightest: var(--b-hi);
-  --ifm-color-content: var(--b-ink);
-  --ifm-color-content-secondary: var(--b-grey);
-  --ifm-color-emphasis-0: var(--b-ground);
-  --ifm-color-emphasis-100: rgba(var(--b-fg-rgb), 0.07);
-  --ifm-color-emphasis-200: var(--b-line);
-  --ifm-color-emphasis-300: var(--b-line);
-  --ifm-color-emphasis-400: rgba(var(--b-fg-rgb), 0.3);
-  --ifm-color-emphasis-500: var(--b-dim);
-  --ifm-color-emphasis-600: var(--b-dim);
-  --ifm-color-emphasis-700: var(--b-grey);
-  --ifm-color-emphasis-800: var(--b-ink);
-  --ifm-color-emphasis-900: var(--b-ink);
-  --ifm-color-emphasis-1000: var(--b-ink);
-  --ifm-background-color: var(--b-ground);
-  --ifm-background-surface-color: var(--b-surface);
-  --ifm-navbar-background-color: color-mix(in srgb, var(--b-chrome) 94%, transparent);
-  --ifm-card-background-color: var(--b-surface);
-  --ifm-dropdown-background-color: var(--b-surface-2);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Dark theme ──────────────────────────────────────── */
+[data-theme="dark"] {
+  --ifm-color-primary: #f5c09a;
+  --ifm-color-primary-dark: #f0a876;
+  --ifm-color-primary-darker: #eb9256;
+  --ifm-color-primary-darkest: #d9711e;
+  --ifm-color-primary-light: #f8d0b3;
+  --ifm-color-primary-lighter: #fbdfc8;
+  --ifm-color-primary-lightest: #fef2e8;
+
+  /* Backgrounds */
+  --ifm-background-color: #0d0e10;
+  --ifm-background-surface-color: #141618;
+  --ifm-navbar-background-color: rgba(13, 14, 16, 0.82);
+  --ifm-footer-background-color: #0a0b0d;
+  --ifm-card-background-color: #141618;
   --ifm-toc-background-color: transparent;
-  --ifm-font-color-base: var(--b-body);
-  --ifm-heading-color: var(--b-ink);
-  --ifm-link-color: var(--b-ink);
-  --ifm-link-hover-color: var(--b-hi);
-  --ifm-menu-color: var(--b-grey);
-  --ifm-menu-color-active: var(--b-ink);
-  --ifm-menu-color-background-active: transparent;
-  --ifm-menu-color-background-hover: rgba(var(--b-fg-rgb), 0.05);
-  --ifm-toc-border-color: var(--b-line);
-  --ifm-table-border-color: var(--b-line);
-  --ifm-table-stripe-background: transparent;
-  --ifm-hr-background-color: var(--b-line);
-  --ifm-blockquote-border-color: var(--b-line-strong);
-  --ifm-button-border-radius: 2px;
-  --ifm-button-font-size: 0.875rem;
-  --ifm-button-font-weight: 500;
-  --ifm-line-height-base: 1.7;
-  --docusaurus-highlighted-code-line-bg: rgba(var(--b-fg-rgb), 0.08);
+  --ifm-dropdown-background-color: #1a1c1f;
+
+  /* Borders */
+  --ifm-color-emphasis-200: rgba(245, 192, 154, 0.1);
+  --ifm-color-emphasis-300: rgba(245, 192, 154, 0.15);
+
+  /* Code */
+  --docusaurus-highlighted-code-line-bg: rgba(245, 192, 154, 0.06);
+
+  /* Search */
+  --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg fill="rgba(255, 255, 255, 0.5)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="16px" width="16px"><path d="M6.02945,10.20327a4.17382,4.17382,0,1,1,4.17382-4.17382A4.15609,4.15609,0,0,1,6.02945,10.20327Zm9.69195,4.2199L10.8989,9.59979A5.88021,5.88021,0,0,0,12.058,6.02856,6.00467,6.00467,0,1,0,9.59979,10.8989l4.82338,4.82338a.89729.89729,0,0,0,1.29912,0,.89749.89749,0,0,0-.00087-1.29909Z" /></svg>');
 }
 
-/* ─── Ground ───
-   Flat in both modes: Coal in dark, Feather's lightest tint in light.
-   Body text is Montserrat 400. 450 and 500 both look worse: on a 1x Windows
-   screen, 500 lays down about 15% more lit pixels per paragraph than 400 with
-   no gain in fully lit ones, so light strokes on a dark page swell and look
-   soft. */
-html {
-  background-color: var(--b-ground);
-  color: var(--b-body);
+/* ─── Page background with subtle ambient depth ───────── */
+html[data-theme="dark"] {
+  background:
+    radial-gradient(
+      ellipse 80% 40% at 50% -5%,
+      rgba(18, 42, 36, 0.55) 0%,
+      transparent 70%
+    ),
+    #0d0e10;
+  background-attachment: fixed;
 }
 
-body {
+[data-theme="dark"] body {
   background: transparent;
-  font-weight: 400;
 }
 
-a {
-  text-decoration: none;
-  transition:
-    color 0.15s ease,
-    opacity 0.15s ease;
+/* ─── Announcement bar ────────────────────────────────── */
+div[class*="announcementBar"] {
+  border-bottom: 1px solid rgba(245, 192, 154, 0.15);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
 }
 
-:focus-visible {
-  outline-color: var(--b-ink);
+div[class*="announcementBar"] a {
+  color: #f5c09a;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 192, 154, 0.4);
+  text-underline-offset: 3px;
 }
 
-/* ─── Plates: the blocks that stay Coal on the light page ─── */
-html[data-theme="light"] :is(.theme-code-block, .markdown div[class*="wrap_"]) {
-  --b-surface: #1e1e1f;
-  --b-surface-2: #29292a;
-  color: var(--b-body);
+div[class*="announcementBar"] a:hover {
+  text-decoration-color: #f5c09a;
 }
 
-html[data-theme="light"] .markdown div[class*="wrap_"] {
-  border-color: transparent;
+/* Close (×) button — light gray, brightens on hover */
+div[class*="announcementBar"] button[class*="closeButton"] {
+  color: #c9c9c9;
+  opacity: 1;
+}
+div[class*="announcementBar"] button[class*="closeButton"] svg {
+  fill: currentColor;
+}
+div[class*="announcementBar"] button[class*="closeButton"]:hover {
+  color: #ffffff;
 }
 
-/* The interactive widgets (health bar, visualizer, migration overview and the
-   rest) sit on Coal in both modes, with their set-back labels one tint
-   lighter than the page's so the small type inside them stays readable.
-   html[data-theme] lifts this above the plate rule above it. */
-html[data-theme] .markdown div[class*="wrap_"] {
-  --alx-surface: #1e1e1f;
-  --alx-surface-2: #29292a;
-  --alx-text-rgb: 237, 237, 237;
-  --ifm-background-surface-color: #1e1e1f;
-  --ifm-color-emphasis-500: var(--b-grey);
-  --ifm-color-emphasis-600: var(--b-grey);
-}
-
-/* ─── Header: the frame's tint, dark or light with the page ─── */
+/* ─── Navbar ──────────────────────────────────────────── */
 .navbar {
-  border-bottom: 1px solid var(--b-line);
+  border-bottom: 1px solid rgba(245, 192, 154, 0.1);
   box-shadow: none;
-  color: var(--b-body);
 }
 
 .navbar::before {
@@ -340,1096 +198,326 @@ html[data-theme] .markdown div[class*="wrap_"] {
   pointer-events: none;
 }
 
-html[data-theme="light"] .navbar {
-  background-color: var(--b-chrome);
+.navbar__link {
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  transition: color 0.15s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: #f5c09a;
 }
 
 .navbar__brand:hover {
   opacity: 0.85;
 }
 
-/* Nav: gray until it is the section you are in, then Feather on a copper hairline. */
-.navbar__item.navbar__link {
-  margin: 0 0.875rem;
-  padding: 0.375rem 0;
-  color: var(--b-grey);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  transition:
-    color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.navbar__item.navbar__link:hover {
-  color: var(--b-hi);
-}
-
-.navbar__item.navbar__link--active {
-  color: var(--b-ink);
-  box-shadow: inset 0 -1px 0 var(--b-mark);
-}
-
-.navbar__toggle,
-.navbar-sidebar__close,
-.navbar-sidebar__back {
-  color: var(--b-ink);
-}
-
-.navbar-sidebar {
-  background-color: var(--b-ground);
-}
-
-/* The search field is a box: the same hairline, corner and height as the
-   light and dark button beside it. The search plugin sets its own field with
-   !important, so these answer in kind. */
-.navbar__search-input {
-  height: 2.25rem;
-  background-color: transparent !important;
-  border: 1px solid var(--b-line) !important;
-  border-radius: 2px !important;
-  color: var(--b-ink) !important;
-  font-family: inherit !important;
-  font-size: 0.875rem;
-  transition: border-color 0.2s ease;
-}
-
-.navbar__search-input:hover {
-  border-color: var(--b-line-strong) !important;
-}
-
-.navbar__search-input::placeholder {
-  color: var(--b-grey);
-  opacity: 1;
-}
-
-.navbar__search-input:focus {
-  border-color: var(--b-ink) !important;
-  box-shadow: none !important;
-  outline: none;
-}
-
-.navbar__search-input:focus-visible {
-  outline: 2px solid var(--b-ink) !important;
-  outline-offset: 2px;
-}
-
-.navbar__search-suggestions {
-  margin-top: 8px;
-  background-color: var(--b-surface) !important;
-  border: 1px solid var(--b-line) !important;
-  border-radius: 2px !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7) !important;
-}
-
-html[data-theme="light"] .navbar__search-suggestions {
-  background-color: var(--b-ground) !important;
-  box-shadow: 0 20px 50px rgba(30, 30, 31, 0.18) !important;
-}
-
-.navbar__search-suggestion--active {
-  background-color: rgba(var(--b-fg-rgb), 0.08) !important;
-  border-left: 1px solid var(--b-mark);
-  color: var(--b-hi) !important;
-}
-
-.navbar__search-suggestion--suggestion mark {
-  padding: 0 2px;
-  border-radius: 2px;
-  background: transparent !important;
-  color: var(--b-hi) !important;
-  font-weight: bold !important;
-  text-decoration: underline;
-  text-decoration-color: var(--b-mark);
-  text-underline-offset: 3px;
-}
-
-.navbar__search-suggestion--header {
-  background-color: transparent !important;
-  color: var(--b-grey) !important;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-/* The keyboard hint beside the search field. */
-.navbar [class*="searchHintContainer"] {
-  top: 50%;
-  bottom: auto;
-  gap: 0.25rem;
-  transform: translateY(-50%);
-}
-
-.navbar kbd[class*="searchHint"] {
-  margin: 0;
-  padding: 0.0625rem 0.375rem;
-  background: transparent;
-  border: 1px solid var(--b-line-strong);
-  border-radius: 2px;
-  box-shadow: none;
-  color: var(--b-grey);
-  font-size: 0.6875rem;
-  line-height: 1.125rem;
-}
-
-/* Reading progress: a copper hairline over the header. */
-#__docusaurus > [class*="track_"] {
-  --alx-line-rgb: 245, 192, 154;
-  height: 2px;
-}
-
-html[data-theme="light"] #__docusaurus > [class*="track_"] {
-  --alx-line-rgb: 30, 30, 31;
-}
-
-#__docusaurus > [class*="track_"] > * {
-  box-shadow: none;
-}
-
-/* ─── Sidebar: section names as captions, pages set back in gray ─── */
+/* ─── Sidebar ─────────────────────────────────────────── */
 .theme-doc-sidebar-container {
-  border-right: 1px solid var(--b-line) !important;
+  border-right: 1px solid rgba(245, 192, 154, 0.08) !important;
 }
 
-/* The sidebar stays in view down to the foot of the page: it is pinned to the
-   window, and on doc pages the footer starts to its right instead of running
-   under it. Docusaurus makes it sticky inside the doc column, which ends where
-   the footer begins, so the menu would scroll away with the footer. */
-@media (min-width: 997px) {
-  html.plugin-docs .theme-doc-sidebar-container {
-    border-right: 0 !important;
-    clip-path: none;
-  }
-
-  html.plugin-docs .theme-doc-sidebar-container > [class*="sidebarViewport_"] {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: var(--doc-sidebar-width);
-    height: 100vh;
-    max-height: 100vh;
-    border-right: 1px solid var(--b-line);
-    background-color: var(--b-chrome);
-  }
-
-  html.plugin-docs .footer {
-    margin-left: var(--doc-sidebar-width);
-  }
+[data-theme="dark"] .theme-doc-sidebar-container {
+  background-color: #0f1012;
 }
 
 .menu__link {
-  border-radius: 0;
-  color: var(--b-grey);
+  border-radius: 6px;
   font-size: 0.875rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .menu__link:hover {
-  color: var(--b-hi);
-  background-color: transparent;
-}
-
-/* A section name in the menu: the header's Montserrat, a weight up and in ink. */
-.menu__list-item.sidebarBold > .menu__link,
-.menu__list-item.sidebarBold > .menu__list-item-collapsible > .menu__link {
-  color: var(--b-ink);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  color: #f5c09a;
+  background-color: rgba(245, 192, 154, 0.06);
 }
 
 .menu__link--active:not(.menu__link--sublist) {
-  color: var(--b-ink) !important;
-  background-color: transparent;
-  border-left: 0;
-  box-shadow: inset var(--b-mark-width) 0 0 var(--b-mark);
-  padding-left: var(--ifm-menu-link-padding-horizontal);
+  color: #f5c09a !important;
+  background-color: rgba(245, 192, 154, 0.09);
+  border-left: 2px solid #f5c09a;
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) - 2px);
   font-weight: 600;
 }
 
-.menu__list-item-collapsible:hover {
-  background-color: transparent;
-}
-
 .menu__caret:before {
-  border-color: var(--b-line-strong);
+  border-color: rgba(245, 192, 154, 0.5);
 }
 
-/* ─── Right rail: the sections ahead in gray, the one in view in ink ─── */
+.menu__list-item-collapsible:hover {
+  background-color: rgba(245, 192, 154, 0.04);
+}
+
+/* Bold sidebar section headers */
+.menu__list-item.sidebarBold > .menu__link,
+.menu__list-item.sidebarBold > .menu__list-item-collapsible > .menu__link {
+  font-weight: 700;
+}
+
+/* ─── Table of contents (right rail) ─────────────────── */
 .table-of-contents__link {
-  position: relative;
-  color: var(--b-grey);
-  font-weight: 500;
-  transition: color 0.3s ease;
+  color: var(--ifm-color-secondary);
+  transition: color 0.15s ease;
 }
 
 .table-of-contents__link:hover,
 .table-of-contents__link--active {
-  color: var(--b-ink);
-  font-weight: 500;
+  color: #f5c09a;
+  font-weight: 600;
 }
 
 .table-of-contents__left-border {
-  border-left: 1px solid var(--b-line);
+  border-left: 2px solid rgba(245, 192, 154, 0.15);
 }
 
-/* The section in view also gets a marker on the rail's own line, so the
-   place is shown by more than a change of shade. One element
-   (src/components/TocMarker) glides from entry to entry. */
-.alxTocMarker {
-  display: block;
-  position: absolute;
-  top: 0;
-  width: var(--b-mark-width);
-  background: var(--b-mark);
-  pointer-events: none;
-}
-
-/* ─── Type ─── */
-/* Any plain h1 (the 404 page, a page without a title plate) is a display line. */
+/* ─── Typography ──────────────────────────────────────── */
 h1 {
-  font-family: var(--b-display);
-  font-weight: 300;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
-/* The section head. Its size and the space above it mark the break. A page
-   with no h2 gives the role to its h3. */
-.markdown h2,
-.markdown:not(:has(h2)) h3 {
-  margin-top: 3.5rem;
-  margin-bottom: 1rem;
-  font-family: var(--b-display);
-  font-size: clamp(1.625rem, 2.9vw, 2.125rem);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
-  color: var(--b-ink);
-}
-
-/* The Glossary: each term is an h2 (for its anchor and the contents list),
-   set as an entry in a ruled index, not as a section break. */
-html.docs-doc-id-glossary .markdown h2 {
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--b-line);
-  font-size: 1.375rem;
-}
-
-html.docs-doc-id-glossary .markdown h2 + p {
-  margin-bottom: 0.75rem;
-}
-
-html.docs-doc-id-glossary .markdown h2 ~ p:has(+ h2),
-html.docs-doc-id-glossary .markdown > :last-child {
-  margin-bottom: 1.5rem;
-}
-
-/* Sub-heads are Montserrat: a weight and a size up from the text. */
-.markdown h3 {
-  margin-top: 2.5rem;
-  /* Less room under a sub-heading than under a section head (1rem). */
-  margin-bottom: 0.75rem;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.4;
-  color: var(--b-ink);
-}
-
-.markdown h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--b-ink);
-}
-
-.markdown:not(:has(h2)) h4 {
-  margin-top: 2.5rem;
-  font-size: 1.1875rem;
-}
-
-.markdown strong {
-  color: var(--b-hi);
+h2 {
+  letter-spacing: -0.025em;
   font-weight: 700;
 }
 
-/* The lead: the page's first paragraph, in the text face a size up. On a
-   guide the video sits between the title and the lead. */
-.markdown > .alxPageBanner + p,
-.markdown > .alxPageBanner + .alxGuideStart + p {
-  color: var(--b-ink);
-  font-size: 1.1875rem;
-  font-weight: 400;
-  line-height: 1.6;
+h3,
+h4 {
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: #f5c09a;
 }
 
-.markdown > p,
-.markdown > ul,
-.markdown > ol,
-.markdown > blockquote {
-  max-width: 44rem;
+/* Universal breathing room between doc sections */
+.markdown h2 {
+  margin-top: 3.5rem;
 }
 
-.markdown blockquote {
-  color: var(--b-ink);
+.markdown h3 {
+  margin-top: 3rem;
 }
 
-/* Links: ink on a hairline. Copper in dark, Coal in light. */
-.markdown a {
-  color: var(--b-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--b-link-line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.markdown a:hover {
-  color: var(--b-hi);
-  text-decoration-color: var(--b-mark);
-  text-decoration-thickness: 2px;
-}
-
-/* A "#" that fades in on a heading, for deep links. */
+/* ─── Heading anchor links ────────────────────────────── */
+/* Copper "#" that fades in on heading hover for easy deep-linking */
 .hash-link {
-  padding-left: 0.35rem;
-  color: var(--b-grey);
-  text-decoration: none;
+  color: #f5c09a;
   opacity: 0;
+  padding-left: 0.35rem;
   transition: opacity 0.15s ease;
+  text-decoration: none;
 }
 
 .hash-link:hover {
   text-decoration: none;
 }
 
-.markdown :is(h1, h2, h3, h4, h5, h6):hover .hash-link,
+.markdown h1:hover .hash-link,
+.markdown h2:hover .hash-link,
+.markdown h3:hover .hash-link,
+.markdown h4:hover .hash-link,
+.markdown h5:hover .hash-link,
+.markdown h6:hover .hash-link,
 .hash-link:focus {
   opacity: 0.7;
 }
 
-/* ─── Buttons: copper for the primary, a hairline for the rest ─── */
-/* A <button> does not inherit the page font on its own. The brand spec sets
-   buttons in Montserrat 500, 14px on a 20px line. */
-.button {
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.25rem;
-  letter-spacing: 0.01em;
-}
-
-/* Two classes, so a button that is a link in the article keeps its own color
-   over the article's link color (.markdown a). */
-.button.button--primary {
-  background-color: var(--b-act);
-  border: 1px solid var(--b-act-edge);
-  color: var(--b-act-ink);
-}
-
-.button.button--primary:hover {
-  background-color: var(--b-act-hi);
-  border-color: var(--b-act-edge);
-  color: var(--b-act-ink);
-}
-
-.button.button--secondary,
-.button.copy-for-llm-btn {
+/* ─── Buttons ─────────────────────────────────────────── */
+[data-theme="dark"] .button--primary {
   background-color: transparent;
-  border: 1px solid var(--b-line-strong);
-  color: var(--b-ink);
+  border: 1px solid rgba(245, 192, 154, 0.45);
+  color: #f5c09a;
 }
 
-.button.button--secondary:hover,
-.button.copy-for-llm-btn:hover {
-  background-color: rgba(var(--b-fg-rgb), 0.07);
-  border-color: var(--b-ink);
-  color: var(--b-ink);
-}
-
-/* A button in the article is not an inline link: no link underline. */
-.markdown a.button,
-.markdown a.button:hover {
+[data-theme="dark"] .button--primary:hover {
+  background-color: rgba(245, 192, 154, 0.08);
+  border-color: #f5c09a;
+  color: #f5c09a;
   text-decoration: none;
 }
 
-/* ─── Callouts ───
-   Set apart from the running text without color: copper stays on the logo,
-   the link underline and the current-page mark.
-   A note, tip or info box is a tinted panel with a rule down its left edge
-   and its label in Montserrat 600.
-   A warning (anything that can cost money) keeps the panel but is boxed in
-   on every side, with a heavier rule, so it reads as the stronger of the two
-   without being the brightest thing on the page.
-   Every selector carries .alert as well, so it outranks the admonition's own
-   stylesheet, which loads after this one. */
-.alert.theme-admonition {
-  --ifm-alert-foreground-color: var(--b-body);
-  margin: 1.75rem 0;
-  padding: 1.25rem 1.5rem;
-  border: 0;
-  border-left: 2px solid var(--b-line-strong);
-  border-radius: 2px;
-  box-shadow: none;
-  background-color: var(--b-surface-2);
+/* ─── Links ───────────────────────────────────────────── */
+a {
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
 }
 
-.alert.theme-admonition [class*="admonitionHeading"] {
-  color: var(--b-hi);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-transform: none;
+.markdown a {
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 192, 154, 0.35);
+  text-underline-offset: 3px;
 }
 
-.alert.theme-admonition [class*="admonitionIcon"] svg {
-  fill: var(--b-grey);
+.markdown a:hover {
+  text-decoration-color: #f5c09a;
+}
+
+/* ─── Admonitions ─────────────────────────────────────── */
+
+/* All callout types unified to copper brand style */
+.alert--secondary,
+.alert--info,
+.alert--success,
+.alert--warning,
+.alert--danger {
+  --ifm-alert-background-color: rgba(245, 192, 154, 0.06);
+  --ifm-alert-border-color: #f5c09a;
+  --ifm-alert-color: inherit;
+  --ifm-alert-foreground-color: #e8e8ea;
+}
+
+[data-theme="dark"] .alert--secondary,
+[data-theme="dark"] .alert--info,
+[data-theme="dark"] .alert--success,
+[data-theme="dark"] .alert--warning,
+[data-theme="dark"] .alert--danger {
+  background-color: rgba(245, 192, 154, 0.06);
+  border-left-color: #f5c09a;
+}
+
+/* Prevent type-specific colour bleed-through on admonition headings */
+.alert--secondary { --ifm-color-secondary: #f5c09a; }
+.alert--success   { --ifm-color-success:   #f5c09a; }
+.alert--info      { --ifm-color-info:      #f5c09a; }
+.alert--warning   { --ifm-color-warning:   #f5c09a; }
+.alert--danger    { --ifm-color-danger:    #f5c09a; }
+
+.theme-admonition svg {
+  fill: #f5c09a !important;
   stroke: none;
 }
 
-.alert:is(.theme-admonition-warning, .theme-admonition-caution, .theme-admonition-danger) {
-  border: 1px solid var(--b-line-strong);
-  border-left: 4px solid var(--b-ink);
-  background-color: var(--b-surface);
+.admonition {
+  border-radius: 8px;
+  border-left-width: 3px;
 }
 
-.alert:is(.theme-admonition-warning, .theme-admonition-caution, .theme-admonition-danger) [class*="admonitionIcon"] svg {
-  fill: var(--b-ink);
-}
-
-/* ─── Collapsible sections (the developer pages' parameter lists): a ruled index ─── */
-details.alert {
-  --ifm-alert-background-color: transparent;
-  --ifm-alert-border-color: var(--b-line);
-  --ifm-alert-foreground-color: var(--b-body);
-  --docusaurus-details-decoration-color: var(--b-grey);
-  margin-bottom: 0;
-  padding: 0.875rem 0;
-  background-color: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--b-line);
-  border-radius: 0;
-  box-shadow: none;
-  color: var(--b-body);
-}
-
-details.alert > summary {
-  color: var(--b-ink);
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-details.alert > summary:hover {
-  color: var(--b-hi);
-}
-
-/* ─── Code ─── */
-code {
-  padding: 0.1em 0.35em;
-  background-color: rgba(var(--b-fg-rgb), 0.09);
-  border: 0;
-  border-radius: 2px;
-  color: var(--b-ink);
-  font-size: 0.875em;
-}
-
+/* ─── Code blocks ─────────────────────────────────────── */
 .prism-code {
-  background-color: var(--b-surface) !important;
-  border: 1px solid var(--b-line);
-  border-radius: 2px !important;
-}
-
-.prism-code code {
-  padding: 0;
-  background-color: transparent;
-  color: inherit;
+  border: 1px solid rgba(245, 192, 154, 0.1);
+  border-radius: 8px !important;
 }
 
 div[class*="codeBlockContainer"] {
-  border-radius: 2px;
-  box-shadow: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* ─── Doc column ───
-   Three gaps, one size: sidebar to article, article to the contents list,
-   and the list to the window's edge all take --alx-gutter, which narrows with
-   the window. Docusaurus gives the article a fixed 16px from the sidebar and
-   the list a quarter of the width, so on a laptop all the spare room piles up
-   on the right. The article takes what is left, up to 860px; on a wide
-   screen the article and list sit together in the middle of the space. */
+/* Inline code */
+code {
+  background-color: rgba(245, 192, 154, 0.08) !important;
+  border: 1px solid rgba(245, 192, 154, 0.14);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
+}
+
+/* Don't double-style code inside code blocks */
+.prism-code code {
+  background-color: transparent !important;
+  border: none;
+  padding: 0;
+}
+
+/* ─── Doc content ─────────────────────────────────────── */
+.docMainContainer,
 article {
   max-width: 860px;
 }
 
-@media (min-width: 997px) {
-  html.plugin-docs main > .container {
-    --alx-gutter: clamp(1.75rem, 0.5rem + 2.6vw, 3.5rem);
-    --alx-toc-width: clamp(12.5rem, 16.5vw, 17rem);
-    max-width: calc(860px + var(--alx-toc-width) + 3 * var(--alx-gutter));
-    padding-inline: var(--alx-gutter);
-  }
-
-  html.plugin-docs main > .container > .row {
-    flex-wrap: nowrap;
-    column-gap: var(--alx-gutter);
-    margin-inline: 0;
-  }
-
-  html.plugin-docs main > .container > .row > .col {
-    padding-inline: 0;
-  }
-
-  html.plugin-docs main > .container > .row > .col[class*="docItemCol_"] {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 860px !important;
-  }
-
-  html.plugin-docs main > .container > .row > .col.col--3 {
-    flex: 0 0 var(--alx-toc-width);
-    max-width: var(--alx-toc-width);
-  }
-}
-
-/* ─── Tables: a printed table. A rule above, a rule below, hairlines between ─── */
+/* ─── Tables ──────────────────────────────────────────── */
 .markdown table {
   display: table;
+  border-collapse: collapse;
   width: 100%;
   margin: 1.25rem 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
   overflow: hidden;
-  border-collapse: collapse;
-  border-top: 1px solid var(--b-line-strong);
-  border-bottom: 1px solid var(--b-line-strong);
-  background-color: transparent;
   font-size: 0.875rem;
 }
 
 .markdown th,
 .markdown td {
-  padding: 0.75rem 1.25rem 0.75rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--b-line);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.65rem 1rem;
   text-align: left;
 }
 
-.markdown tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.markdown tr {
-  background-color: transparent;
-  border-top: 0;
-}
-
 .markdown th {
-  background-color: transparent;
-  border-bottom-color: var(--b-line-strong);
-  color: var(--b-grey);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
-.markdown td {
-  font-variant-numeric: tabular-nums;
-  vertical-align: top;
+.markdown tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
-.markdown table strong {
-  font-weight: 600;
-}
-
-/* Several short tables in a row with the same two columns (Links & Resources)
-   share one column line, so they read as one list in sections. */
-@media (min-width: 997px) {
-  .markdown:has(> h2#app-and-data) table {
-    table-layout: fixed;
-  }
-
-  .markdown:has(> h2#app-and-data) th:first-child {
-    width: 34%;
-  }
-}
-
-/* A headerless Markdown table has a row of empty header cells. */
+/* Hide thead rows where all header cells are empty (headerless Markdown tables) */
 .markdown thead:has(th:empty) {
   display: none;
 }
 
-/* Every table reads the same: the first column is the row's name, set in the
-   heading ink and weight, so a reader can run down it to find a row. No table
-   needs to bold the column by hand. */
-.markdown table td:first-child {
-  color: var(--b-hi);
-  font-weight: 600;
-}
-
-/* A button in a cell wraps its label on a narrow phone, and is easier to tap on
-   a touch screen. */
-@media (max-width: 600px) {
-  .markdown td a.button.button {
-    max-width: 100%;
-    margin: 0.125rem 0;
-    white-space: normal;
-  }
-}
-
-@media (pointer: coarse) {
-  .markdown a.button.button--sm {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.5rem;
-  }
-}
-
-/* A table cell that holds only a button hugs it. */
-.markdown td:has(> a.button:only-child) {
-  width: 1%;
-  padding-left: 0.375rem;
-  padding-right: 0.375rem;
-  white-space: nowrap;
-}
-
-/* An audit report link in a table cell stays on one line ("yAudit (Mar 2026)"). */
-.markdown td a[href*="/audits/"] {
-  white-space: nowrap;
-}
-
-/* The label column keeps its words together on a wide window. The browser
-   shares width out by how long each column's text is, so one long column
-   crushes the short ones while it still has room to spare. */
-@media (min-width: 1280px) {
-  .markdown table:not(:has(th:nth-child(5))) th {
-    min-width: 7.5rem;
-  }
-
-  .markdown table td:first-child {
-    min-width: 8.5rem;
-  }
-
-  /* An address link is a size smaller, so a column that is 42% of the table
-     holds one whole address on a line. */
-  .markdown td a[href*="/address/"] {
-    font-size: 0.8125rem;
-  }
-}
-
-@media (min-width: 997px) {
-  /* A contract address in a table cell may break across lines. Code in a cell
-     (a function name) moves to the next line whole and breaks only when it is
-     wider than the cell; break-all on it splits names mid-word beside text. */
-  .markdown td code,
-  .markdown td a[href*="/address/"] {
-    overflow-wrap: anywhere;
-  }
-
-  .markdown td a[href*="/address/"] {
-    word-break: break-all;
-  }
-
-  /* Two columns of addresses share the width evenly. */
-  .markdown td:has(> a[href*="/address/"]:only-child) {
-    width: 42%;
-  }
-
-  /* A table of five or more columns lets its headers wrap, so it fits. */
-  .markdown table:has(th:nth-child(5)) th {
-    white-space: normal;
-    vertical-align: bottom;
-    overflow-wrap: anywhere;
-  }
-
-  /* A link written out as its own address may break, over two lines, not ten. */
-  .markdown td a[href^="http"] {
-    overflow-wrap: anywhere;
-  }
-
-  .markdown td:has(> a[href^="http"]:only-child) {
-    min-width: 13rem;
-  }
-
-  /* The live fee schedule has seven columns. Its headers wrap, so the whole
-     table fits the column without scrolling sideways. */
-  .markdown table.alx-fee-schedule {
-    display: table;
-    width: 100%;
-  }
-
-  .markdown table.alx-fee-schedule th {
-    white-space: normal;
-    vertical-align: bottom;
-  }
-
-  .markdown table.alx-fee-schedule :is(th, td) {
-    padding-right: 0.75rem;
-  }
-}
-
-@media (min-width: 997px) and (max-width: 1279px) {
-  .markdown table.alx-fee-schedule {
-    font-size: 0.8125rem;
-  }
-
-  .markdown table.alx-fee-schedule th {
-    font-size: 0.75rem;
-  }
-
-  .markdown table.alx-fee-schedule :is(th, td) {
-    padding-right: 0.5rem;
-  }
-}
-
-/* On a narrow window a table scrolls sideways inside its own box, and each
-   column keeps enough width to read. */
-@media (max-width: 996px) {
-  .markdown table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-
-  .markdown table :is(th, td) {
-    min-width: 7.5rem;
-  }
-
-  .markdown table th {
-    white-space: nowrap;
-  }
-
-  .markdown td:has(> a.button:only-child) {
-    min-width: 0;
-  }
-}
-
-/* On a phone a full contract address in a cell breaks across lines, so the
-   whole address shows without scrolling the table (ALCX Token). */
-@media (max-width: 600px) {
-  .markdown table td code {
-    overflow-wrap: anywhere;
-    word-break: break-all;
-  }
-}
-
-/* On a phone, a table of three or more columns stacks: one block per row, the
-   first cell as its title and every other value beside its column's name
-   (data-label, written by src/plugins/rehype-table-labels.mjs). Nothing hides
-   behind a sideways scroll. */
-@media (max-width: 600px) {
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) {
-    display: block;
-    overflow: visible;
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) :is(tbody, tr) {
-    display: block;
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) tr {
-    padding: 0.875rem 0;
-    border-bottom: 1px solid var(--b-line);
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) tbody tr:last-child {
-    border-bottom: 0;
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) td {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 0.75rem;
-    min-width: 0;
-    width: auto;
-    padding: 0.1875rem 0;
-    border: 0;
-    white-space: normal;
-  }
-
-  /* A cell of mixed content (text with a link, bold text or a live value) is
-     wrapped in one span by the plugin, so it stays one grid item and reads
-     as one sentence. */
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) td > .alx-cell {
-    display: block;
-    min-width: 0;
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) td::before {
-    content: attr(data-label);
-    color: var(--b-grey);
-    font-size: 0.8125rem;
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) td:first-child {
-    display: block;
-    padding-bottom: 0.375rem;
-    color: var(--b-hi);
-    font-weight: 600;
-  }
-
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) td:first-child::before {
-    content: none;
-  }
-
-  /* An empty cell has nothing to label. */
-  .markdown table:has(th:nth-child(3)):has(td[data-label]) td:empty {
-    display: none;
-  }
-}
-
-.markdown table.alx-fee-schedule td:first-child {
-  min-width: 0;
-}
-
-/* The live fee schedule sits as close to its neighbors as any other table. */
-.markdown div:has(> table.alx-fee-schedule) {
-  margin-bottom: var(--ifm-leading);
-}
-
-.markdown table.alx-fee-schedule {
-  margin: 0;
-}
-
-/* A list of wallet addresses fits a phone screen. */
-@media (max-width: 480px) {
-  .markdown li code {
-    font-size: 0.6875rem;
-  }
-}
-
-/* ─── Tabs ─── */
-.tabs__item {
-  border-radius: 0;
-  color: var(--b-grey);
-  font-weight: 500;
-}
-
-.tabs__item:hover {
-  background-color: transparent;
-  color: var(--b-hi);
-}
-
-.tabs__item--active {
-  border-bottom-color: var(--b-mark);
-  color: var(--b-ink);
-}
-
-/* Tabs as a row of chips that wraps (Risks page: pick who you are, see your
-   risks). Six names do not fit one row of underlined tabs, and Infima's tab
-   strip scrolls sideways, which hides the last names on a phone. The selector is
-   doubled so it still wins after the production minifier reorders rules. */
-.alx-role-tabs.alx-role-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  overflow: visible;
-  margin: 0 0 1rem;
-}
-
-.alx-role-tabs.alx-role-tabs .tabs__item {
-  margin: 0;
-  padding: 0.3rem 0.85rem;
-  border: 1px solid rgba(var(--b-fg-rgb), 0.22);
-  border-radius: 999px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.alx-role-tabs.alx-role-tabs .tabs__item:hover {
-  border-color: rgba(var(--b-fg-rgb), 0.5);
-}
-
-.alx-role-tabs.alx-role-tabs .tabs__item--active {
-  border-color: var(--b-mark);
-  color: var(--b-ink);
-}
-
-/* On a phone the chips sit in two even columns, each tall enough for a thumb,
-   and each risk stacks: its name, then what you can do under it. Two columns
-   of wrapped text side by side are slow to read at that width. */
-@media (max-width: 600px) {
-  .alx-role-tabs.alx-role-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .alx-role-tabs.alx-role-tabs .tabs__item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.25rem 0.5rem;
-    font-size: 0.875rem;
-    line-height: 1.25;
-    text-align: center;
-    white-space: normal;
-  }
-
-  .markdown .tabs-container table {
-    display: block;
-    overflow: visible;
-  }
-
-  .markdown .tabs-container table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-  }
-
-  .markdown .tabs-container table :is(tbody, tr, td) {
-    display: block;
-  }
-
-  .markdown .tabs-container table tr {
-    padding: 0.875rem 0;
-    border-bottom: 1px solid var(--b-line);
-  }
-
-  .markdown .tabs-container table tbody tr:first-child {
-    padding-top: 0.25rem;
-  }
-
-  .markdown .tabs-container table tbody tr:last-child {
-    border-bottom: 0;
-  }
-
-  .markdown .tabs-container table td {
-    min-width: 0;
-    width: auto;
-    padding: 0;
-    border: 0;
-    white-space: normal;
-  }
-
-  .markdown .tabs-container table td:first-child {
-    padding-bottom: 0.25rem;
-    color: var(--b-hi);
-    font-weight: 600;
-  }
-}
-
-.alx-hint {
-  margin: 0 0 0.5rem;
-  color: var(--b-grey);
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-/* ─── Breadcrumbs ─── */
-.breadcrumbs__link {
-  color: var(--b-dim);
-}
-
-.breadcrumbs__item--active .breadcrumbs__link {
-  color: var(--b-ink);
-  background: transparent;
-}
-
-/* ─── Badges ─── */
-.badge {
-  font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-}
-
-/* ─── Page foot ───
-   The pager is held to the article's width. */
-.pagination-nav {
-  max-width: 860px;
-}
-
-.theme-edit-this-page {
-  color: var(--b-grey);
-  font-size: 0.875rem;
-}
-
-.theme-edit-this-page:hover {
-  color: var(--b-hi);
-}
-
-/* Pagination: two captions over a rule. */
+/* ─── Pagination nav ──────────────────────────────────── */
 .pagination-nav__link {
-  padding: 1.25rem 0 0;
-  background-color: transparent;
-  border: 0;
-  border-top: 1px solid var(--b-line);
-  border-radius: 0;
+  border: 1px solid rgba(245, 192, 154, 0.12);
+  border-radius: 8px;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease;
 }
 
 .pagination-nav__link:hover {
-  background-color: transparent;
-  border-color: var(--b-ink);
+  border-color: rgba(245, 192, 154, 0.5);
+  background-color: rgba(245, 192, 154, 0.04);
 }
 
 .pagination-nav__sublabel {
-  color: var(--b-grey);
-  font-size: 0.8125rem;
-  opacity: 1;
+  opacity: 0.55;
 }
 
-.pagination-nav__label {
-  color: var(--b-ink);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-/* ─── Footer: a step darker than the page in dark, a step deeper in light ─── */
+/* ─── Footer ──────────────────────────────────────────── */
 .footer {
-  border-top: 1px solid var(--b-line);
-  background-color: #19191a;
-  color: var(--b-body);
+  border-top: 1px solid rgba(245, 192, 154, 0.08);
 }
 
-html[data-theme="light"] .footer {
-  background-color: var(--b-surface);
-}
-
-/* The footer logo is a copper file; on the light footer it is drawn in Coal,
-   as the header logo is. */
-html[data-theme="light"] .footer__logo {
-  filter: brightness(0);
-  opacity: 0.88;
-}
-
-.footer__title {
-  color: var(--b-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-transform: none;
-}
-
-.footer__link-item {
-  color: var(--b-grey);
-  font-size: 0.875rem;
+[data-theme="dark"] .footer {
+  background-color: #0a0b0d;
 }
 
 .footer__link-item:hover {
-  color: var(--b-hi);
+  color: #f5c09a;
 }
 
-.footer__copyright {
-  color: var(--b-grey);
+.footer__title {
+  color: #f5c09a;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* ─── Scrollbar ─── */
+/* ─── Breadcrumbs ─────────────────────────────────────── */
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: #f5c09a;
+  background: rgba(245, 192, 154, 0.08);
+}
+
+/* ─── Badges / tags ───────────────────────────────────── */
+.badge {
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -1440,289 +528,148 @@ html[data-theme="light"] .footer__logo {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(var(--b-fg-rgb), 0.22);
+  background: rgba(245, 192, 154, 0.25);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--b-fg-rgb), 0.38);
+  background: rgba(245, 192, 154, 0.45);
 }
 
-/* ─── The light and dark button in the header (src/theme/ColorModeToggle) ─── */
-.alxModeToggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 1px solid var(--b-line);
+/* ─── Search ──────────────────────────────────────────── */
+.navbar__search-input {
+  font-family: "Montserrat", sans-serif !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #fff !important;
+  border: 1px solid rgba(245, 192, 154, 0.15) !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease;
+}
+
+.navbar__search-input:focus {
+  border-color: #f5c09a !important;
+  box-shadow: 0 0 0 3px rgba(245, 192, 154, 0.15) !important;
+  outline: none;
+}
+
+.navbar__search-suggestions {
+  background-color: #141618 !important;
+  border: 1px solid rgba(245, 192, 154, 0.15) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7) !important;
+  margin-top: 8px;
+}
+
+.navbar__search-suggestion--active {
+  background-color: rgba(245, 192, 154, 0.08) !important;
+  color: #f5c09a !important;
+  border-left: 2px solid #f5c09a;
+}
+
+.navbar__search-suggestion--suggestion mark {
+  color: #f5c09a !important;
+  background: rgba(245, 192, 154, 0.12) !important;
+  font-weight: bold !important;
+  padding: 0 2px;
   border-radius: 2px;
-  background: transparent;
-  color: var(--b-grey);
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
 }
 
-.alxModeToggle:hover {
-  border-color: var(--b-line-strong);
-  color: var(--b-hi);
+.navbar__search-suggestion--header {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  color: rgba(245, 192, 154, 0.5) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
 }
 
-.alxModeToggle:focus-visible {
-  outline: 2px solid var(--b-ink);
-  outline-offset: 2px;
-}
-
-.alxModeToggle svg {
-  width: 1.0625rem;
-  height: 1.0625rem;
-}
-
-/* The sun in dark mode, the moon in light: the mode a click moves to. */
-html[data-theme="light"] .alxModeToggle__sun,
-html:not([data-theme="light"]) .alxModeToggle__moon {
-  display: none;
-}
-
-/* It sits after the search field, and stays in the header on a phone (the
-   menu drawer does not repeat it). */
-.navbar .alxModeToggleWrap {
+/* ─── Mermaid diagrams ────────────────────────────────── */
+.docusaurus-mermaid-container {
   display: flex;
-  order: 1;
-  margin-left: 1.5rem;
+  justify-content: center;
+  margin: 2rem 0;
 }
 
-.navbar-sidebar__brand .alxModeToggleWrap {
-  display: none;
+/* Straight arrow routing — prevents over-curved flowchart edges */
+.docusaurus-mermaid-container svg .flowchart-link {
+  stroke-dasharray: none;
 }
 
-@media (max-width: 996px) {
-  .navbar .alxModeToggleWrap {
-    order: -1;
-    margin: 0 3rem 0 0;
-  }
+/* Remove grey background boxes from edge labels (Yes/No etc.) */
+.docusaurus-mermaid-container .edgeLabel rect,
+.docusaurus-mermaid-container .edgeLabel .label-container {
+  fill: transparent !important;
+  stroke: none !important;
+}
+.docusaurus-mermaid-container .edgeLabel div,
+.docusaurus-mermaid-container .edgeLabel span,
+.docusaurus-mermaid-container .edgeLabel p {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e8e8ea !important;
+  text-shadow:
+    0 0 6px #0d0e10,
+    0 0 10px #0d0e10,
+    0 0 14px #0d0e10 !important;
 }
 
-/* ─── The "Written walkthrough" divider under a tutorial video ─── */
-.markdown > [class*="divider_"] {
-  color: var(--b-grey);
-  font-size: 0.8125rem;
+/* ─── Key-points definition list ─────────────────────── */
+dl.key-points {
+  margin: 1.25rem 0;
+  border: 1px solid rgba(245, 192, 154, 0.18);
+  border-radius: 8px;
+  background-color: #141618;
+  overflow: hidden;
+}
+
+dl.key-points dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 192, 154, 0.6);
+  padding: 1rem 1.25rem 0.2rem;
+  margin: 0;
+}
+
+dl.key-points dd {
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  color: #e8e8ea;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  border-bottom: 1px solid rgba(245, 192, 154, 0.08);
 }
 
-.markdown > [class*="divider_"]::before,
-.markdown > [class*="divider_"]::after {
-  border-top-color: var(--b-line);
+dl.key-points dd:last-child {
+  border-bottom: none;
 }
 
-/* ─── FeatureCards: three numbered columns between two rules ─── */
-.markdown [class*="grid_"]:has(> * > [class*="number_"]) {
-  gap: 0;
-  padding: 1.75rem 0;
-  border: 0;
-  border-top: 1px solid var(--b-line);
-  border-bottom: 1px solid var(--b-line);
-  border-radius: 0;
-  background-color: transparent;
+dl.key-points dd a {
+  color: #f5c09a;
 }
 
-.markdown [class*="grid_"]:has(> * > [class*="number_"]) > * {
-  padding: 0 1.75rem;
-  background-color: transparent;
-  border-left: 1px solid var(--b-line);
+/* ─── Image helpers ───────────────────────────────────── */
+.banner-spacing {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  aspect-ratio: 1920 / 297;
 }
 
-.markdown [class*="grid_"]:has(> * > [class*="number_"]) > *:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.markdown [class*="grid_"] [class*="number_"] {
-  color: var(--b-dim);
-  font-size: 0.875rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.markdown [class*="grid_"]:has(> * > [class*="number_"]) [class*="title_"] {
-  margin-top: 0.625rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.35;
-}
-
-.markdown [class*="grid_"]:has(> * > [class*="number_"]) [class*="body_"] {
-  color: var(--b-grey);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 680px) {
-  .markdown [class*="grid_"]:has(> * > [class*="number_"]) > * {
-    padding: 1rem 0;
-    border-left: 0;
-  }
-}
-
-/* ─── StatStrip: gray label, ink value, no box ─── */
-.markdown [class*="strip_"] {
-  border: 0;
-  border-top: 1px solid var(--b-line);
-  border-bottom: 1px solid var(--b-line);
-  border-radius: 0;
-  background-color: transparent;
-}
-
-.markdown [class*="strip_"] [class*="stat_"] {
-  padding: 1.125rem 1.5rem 1.125rem 0;
-}
-
-.markdown [class*="strip_"] [class*="stat_"]:not(:first-child) {
-  padding-left: 1.5rem;
-  border-color: var(--b-line);
-}
-
-@media (max-width: 600px) {
-  .markdown [class*="strip_"] [class*="stat_"]:not(:first-child) {
-    padding-left: 0;
-  }
-}
-
-/* Five or more facts are set as rows (StatStrip .rows): no left indent. */
-.markdown [class*="strip_"][class*="rows_"] [class*="stat_"],
-.markdown [class*="strip_"][class*="rows_"] [class*="stat_"]:not(:first-child) {
-  padding: 0.875rem 0;
-}
-
-/* Three to a line (StatStrip .cols3): the first fact of each line starts at
-   the page's left edge. */
-.markdown [class*="strip_"][class*="cols3_"] [class*="stat_"]:nth-child(6n + 1) {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.markdown [class*="strip_"][class*="cols3_"] [class*="stat_"]:nth-child(n + 7) {
-  border-top-color: var(--b-line);
-}
-
-.markdown [class*="strip_"] [class*="label_"] {
-  color: var(--b-grey);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.markdown [class*="strip_"] [class*="value_"] {
-  color: var(--b-ink);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.35;
-}
-
-/* ─── The interactive widgets ───
-   Health bar, LTV comparison, visualizer and migration overview keep their
-   data colors (the app's own greens, reds and blues), and take the page's
-   corners, rules and label style: 2px corners, hairline borders, and labels
-   in sentence case at the size every other small label uses. */
-.markdown div[class*="wrap_"] {
-  border: 1px solid var(--b-line);
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-.markdown > div[class*="wrap_"] {
-  margin-top: 2rem;
-  margin-bottom: 2.25rem;
-}
-
-.markdown div[class*="wrap_"] :is(
-    [class*="setupGrid_"],
-    [class*="timelineCol_"],
-    [class*="callout_"],
-    [class*="summary_"],
-    [class*="summaryGrid_"],
-    [class*="flowNode_"],
-    [class*="flowBranchNode_"],
-    [class*="timelineCard_"],
-    [class*="manaGrid_"],
-    [class*="manaMetaRow_"],
-    [class*="fieldInput_"],
-    [class*="warning_"],
-    [class*="stepTag_"],
-    [class*="ltvBadge_"],
-    [class*="track_"],
-    [class*="barTrack_"],
-    [class*="barFill_"]
-  ) {
-  border-radius: 2px;
-}
-
-.markdown div[class*="wrap_"] [class*="fill_"] {
-  border-radius: 2px 0 0 2px;
-}
-
-.markdown div[class*="wrap_"] :is(
-    [class*="barLabel_"],
-    [class*="markerLabel_"],
-    [class*="flowLabel_"],
-    [class*="sectionTitle_"],
-    [class*="setupCardLabel_"],
-    [class*="timelineColHeader_"],
-    [class*="quarterLabel_"],
-    [class*="calloutTitle_"],
-    [class*="summaryTitle_"],
-    [class*="scLabel_"],
-    [class*="stepTag_"],
-    [class*="manaTierLabel_"],
-    [class*="manaMetaLabel_"],
-    [class*="axisUnit_"]
-  ) {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-/* The section labels inside a widget are its sub-headings. */
-.markdown div[class*="wrap_"] :is([class*="sectionTitle_"], [class*="flowLabel_"], [class*="barLabel_"]:first-child) {
-  color: var(--b-grey);
-}
-
-.markdown div[class*="wrap_"] [class*="stepTag_"] {
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-
-/* Inputs and buttons inside a widget use the page's face, and show the same
-   focus ring as every other stop. */
-.markdown div[class*="wrap_"] :is(input, button, select) {
-  font-family: inherit;
-}
-
-.markdown div[class*="wrap_"] input:focus-visible {
-  outline: 2px solid var(--b-ink);
-  outline-offset: 2px;
-}
-
-
-/* ─── The "Learn more" closer ───
-   The cards are src/components/LearnMore. A line of text between two groups
-   of cards (Quick Start) is a small caption over its group. */
-.markdown h2#learn-more ~ p {
-  margin: 1.75rem 0 0.75rem;
-  color: var(--b-grey);
-  font-size: 0.875rem;
-}
-
-.markdown h2#learn-more + p {
+.banner-spacing + h1,
+.banner-spacing + h2,
+.banner-spacing + h3 {
   margin-top: 0;
+}
+
+.screenshot-spacing {
+  width: 100%;
+  height: auto;
+  display: block;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
