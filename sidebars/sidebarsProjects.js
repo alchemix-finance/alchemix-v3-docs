@@ -1,7 +1,7 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 module.exports = {
   tutorialSidebar: [
-    // —————————————————————————————
+    // -----------------------------
     // Landing page
     { type: "doc", id: "index", label: "Welcome" },
 
@@ -23,29 +23,12 @@ module.exports = {
       items: ["how-to/getting-started", "how-to/friendly-fork"],
     },
 
-    //   Support
-    {
-      type: "category",
-      label: "Support",
-      className: "sidebarBold",
-      collapsed: true,
-      items: [
-        "support/co-marketing",
-        "support/brand-assets",
-        "support/security",
-      ],
-    },
+    // Support is one page, so it sits at the top level like Apply to Partner:
+    // a group of one page would hide it behind a collapsed heading.
+    "support/co-marketing",
 
-    //   Contact & Onboarding
-    {
-      type: "category",
-      label: "Contact & Onboarding",
-      className: "sidebarBold",
-      collapsed: true,
-      items: [
-        "contact/apply-to-partner", // Apply to Partner
-      ],
-    },
+    // The section's call to action, at the top level.
+    "contact/apply-to-partner",
 
     "faq",
   ],

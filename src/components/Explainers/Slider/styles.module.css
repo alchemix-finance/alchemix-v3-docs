@@ -1,0 +1,163 @@
+/* One look for every range input in the explainers. The input is 44px tall
+   (the touch target) and draws a 4px track through its middle. */
+/* The slider is the thing to move, so its handle is copper (the site's
+   color for what a reader acts on). In dark mode the filled track is copper
+   too; in light mode a thin copper line would vanish on the page, so the
+   track stays Coal and the handle carries a Coal ring. */
+.slider {
+  --thumb: 20px;
+  --track-fill: var(--b-act, #f5c09a);
+  --thumb-ring: var(--b-act-edge, #f5c09a);
+  --thumb-glow: rgba(245, 192, 154, 0.45);
+  min-width: 0;
+}
+
+:global(html[data-theme="light"]) .slider {
+  --track-fill: var(--b-ink);
+  --thumb-glow: rgba(30, 30, 31, 0.25);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.name {
+  color: var(--b-grey);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.shown {
+  color: var(--b-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: pan-y;
+}
+
+.input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.input:focus {
+  outline: none;
+}
+
+/* Track: filled up to the thumb, a hairline after it. */
+.input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--track-fill) var(--fill, 0%), rgba(var(--b-fg-rgb), 0.2) var(--fill, 0%));
+}
+
+.input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(var(--b-fg-rgb), 0.2);
+}
+
+.input::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track-fill);
+}
+
+.input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((4px - var(--thumb)) / 2);
+  border: 2px solid var(--b-ground);
+  border-radius: 50%;
+  background: var(--b-act, #f5c09a);
+  box-shadow:
+    0 0 0 1px var(--thumb-ring),
+    0 0 16px -2px var(--thumb-glow);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  box-sizing: border-box;
+  border: 2px solid var(--b-ground);
+  border-radius: 50%;
+  background: var(--b-act, #f5c09a);
+  box-shadow:
+    0 0 0 1px var(--thumb-ring),
+    0 0 16px -2px var(--thumb-glow);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px var(--thumb-ring),
+    0 0 0 5px rgba(var(--b-fg-rgb), 0.3);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px var(--thumb-ring),
+    0 0 0 5px rgba(var(--b-fg-rgb), 0.3);
+}
+
+.ticks {
+  position: relative;
+  height: 1.25rem;
+  margin-top: -0.5rem;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--b-grey);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tick::before {
+  content: "";
+  position: absolute;
+  top: -0.375rem;
+  left: 50%;
+  width: 1px;
+  height: 0.25rem;
+  background: var(--b-line-strong);
+}
+
+/* The first and last labels sit inside the track's ends. Both classes are
+   named so these win over .tick wherever the production minifier puts them. */
+.tick.tickStart {
+  transform: none;
+}
+
+.tick.tickStart::before {
+  left: calc(var(--thumb) / 2);
+}
+
+.tick.tickEnd {
+  transform: translateX(-100%);
+}
+
+.tick.tickEnd::before {
+  left: auto;
+  right: calc(var(--thumb) / 2);
+}

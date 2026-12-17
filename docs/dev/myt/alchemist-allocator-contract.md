@@ -1,4 +1,5 @@
 ---
+description: "The AlchemistAllocator is a role-gated front controller for a specific Morpho V2 vault, allowing admins or operators to allocate and deallocate funds across the MYT’s strategy adapters."
 sidebar_position: 4
 hide_title: true
 title: AlchemistAllocator

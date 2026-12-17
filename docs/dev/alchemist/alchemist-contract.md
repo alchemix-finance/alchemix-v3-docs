@@ -10,6 +10,32 @@ import PageBanner from "@site/src/components/PageBanner";
 
 The Alchemist is the vault contract responsible for accepting deposits and issuing debt. It stores and tracks user accounts, earmarking and redemptions, and allows users to deposit, withdraw, and repay against their positions. Every Alchemist is associated with one Transmuter, one debt asset, (alAsset) and one MYT (yield strategy).
 
+## What each call changes
+
+| Function | Who can call | Debt | Earmarked | Collateral (MYT) |
+|---|---|---|---|---|
+| [`deposit`](#UserActions_deposit) | Anyone. tokenId 0 opens a new position | No change | No change | Rises by amount |
+| [`withdraw`](#UserActions_withdraw) | Position owner | No change | No change | Falls, unlocked collateral only |
+| [`mint`](#UserActions_mint) | Position owner | Rises. alAsset minted to the recipient | No change | No change |
+| [`mintFrom`](#UserActions_mintFrom) | An address with a mint allowance | Rises. alAsset minted to the recipient | No change | No change |
+| [`burn`](#UserActions_burn) | Anyone, burning their own alAssets | Falls, unearmarked portion only | No change | No change |
+| [`repay`](#UserActions_repay) | Anyone, paying in MYT | Falls | Falls first | Falls by the protocol fee. The repayment goes to the Transmuter |
+| [Earmarking](#InternalOperations_earmark) (runs inside the other calls) | Automatic | No change | Rises | No change |
+| [`redeem`](#TransmuterActions_redeem) | Transmuter only | Falls | Falls | Falls by the same value plus the protocol fee, applied to each position at its next sync |
+| [`liquidate`](#UserActions_liquidate)<br/>[`batchLiquidate`](#UserActions_batchLiquidate) | <span>Anyone, when the position's collateral to debt ratio is at or below `collateralizationLowerBound`</span> | Falls | Repaid from collateral first | Falls. Seized collateral, less the liquidator fee, goes to the Transmuter |
+| [`selfLiquidate`](#UserActions_selfLiquidate) | Position owner, on a healthy position with debt | Falls to 0 | Falls to 0 | Falls to 0. Collateral covering the debt goes to the Transmuter, leftover collateral to the recipient |
+| [`poke`](#UserActions_poke) | Anyone | Brought up to date | Brought up to date | Brought up to date |
+
+The remaining calls are limited to these callers.
+
+| Caller | Functions |
+|---|---|
+| Admin | [Admin Actions](#admin-actions) |
+| Admin or guardian | [`pauseDeposits`](#GuardianActions_pauseDeposits), [`pauseLoans`](#GuardianActions_pauseLoans) |
+| Transmuter only | [`redeem`](#TransmuterActions_redeem), [`reduceSyntheticsIssued`](#TransmuterActions_reduceSyntheticsIssued), [`setTransmuterTokenBalance`](#TransmuterActions_setTransmuterTokenBalance) |
+| Position owner | [`approveMint`](#UserActions_approveMint), [`resetMintAllowances`](#UserActions_resetMintAllowances) (also callable by the position NFT contract) |
+| pendingAdmin | [`acceptAdmin`](#UserActions_acceptAdmin) |
+
 ## Variables
 
 ### Initialization Parameters

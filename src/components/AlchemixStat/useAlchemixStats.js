@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-// Module-level cache — all AlchemixStat instances on a page share one fetch
+// Module-level cache: all AlchemixStat instances on a page share one fetch
 let _promise = null;
 let _cache = null;
 

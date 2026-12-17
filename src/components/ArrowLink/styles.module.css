@@ -1,0 +1,81 @@
+/* The page's next step, so it is the primary button: copper with Coal type
+   (10:1), the site's color for what a reader acts on. In light mode it keeps
+   a Coal edge so the fill holds its shape on the pale page. */
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 1rem 0 var(--ifm-paragraph-margin-bottom);
+}
+
+.wrap .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--b-act-edge, #f5c09a);
+  border-radius: 2px;
+  background-color: var(--b-act, #f5c09a);
+  color: var(--b-act-ink, #1e1e1f);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.25rem;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.wrap .link:hover {
+  border-color: var(--b-act-edge, #f5c09a);
+  background-color: var(--b-act-hi, #f7cdae);
+  color: var(--b-act-ink, #1e1e1f);
+  text-decoration: none;
+}
+
+/* A second link in the same row is the lesser action: the same button,
+   outlined, in the page's ink. Named twice so it wins over the filled rule in
+   any order a production build puts them. */
+.wrap .link.second.second {
+  border-color: var(--b-line-strong);
+  background-color: transparent;
+  color: var(--b-ink);
+}
+
+.wrap .link.second.second:hover {
+  border-color: var(--b-ink);
+  background-color: rgba(var(--b-fg-rgb), 0.06);
+  color: var(--b-ink);
+}
+
+.wrap .link:focus-visible {
+  outline: 2px solid var(--b-ink, #ededed);
+  outline-offset: 2px;
+}
+
+.arrow {
+  flex: none;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  opacity: 0.85;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.link:hover .arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap .link,
+  .arrow {
+    transition: none;
+  }
+
+  .link:hover .arrow {
+    transform: none;
+  }
+}

@@ -81,7 +81,7 @@ Go to the pull request that made the change (they're all listed under the **Pull
 | docs.alchemix.fi/governance/... | `docs/governance/...` |
 | docs.alchemix.fi/projects/... | `docs/projects/...` |
 
-For example, `docs.alchemix.fi/user/concepts/fees` lives in `docs/user/concepts/fees.md`.
+For example, `docs.alchemix.fi/user/protocol/fees` lives in `docs/user/protocol/fees.md`.
 
 ## What not to touch
 

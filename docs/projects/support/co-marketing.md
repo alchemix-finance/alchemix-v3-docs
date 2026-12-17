@@ -2,39 +2,47 @@
 sidebar_position: 1
 hide_title: true
 title: Co-Marketing & BD Support
+description: "Partners get a BD lead, co-authored announcements and threads, community event invitations, and brand assets with usage guidelines."
 ---
 
 import PageBanner from "@site/src/components/PageBanner";
 
 <PageBanner title="Co-Marketing & BD Support" />
 
-Alchemix V3 is built on a foundation of positive-sum collaboration. When you integrate with the Alchemix stack you become a strategic partner in a growing synthetic-asset economy. We provide the technical and social infrastructure to ensure your integration reaches the right audience and scales effectively.
+We provide technical and community support so your integration reaches the right audience.
 
-### Partnership Onboarding & Enablement
+## Partnership onboarding & enablement
 
-We treat onboarding as a high-touch process to ensure technical success and strategic alignment from day one.
+- **Direct technical contact** – Partners gain a direct line of communication to Alchemix core contributors for implementation support, troubleshooting, and custom strategy alignment.
+- **Strategic launch** – Each partner is paired with a BD lead to coordinate launch strategy.
+- **The network** – We provide warm introductions to other Alchemix-aligned protocols, DAOs, and yield providers.
 
-- **Direct Technical Conduit:** Partners gain a direct line of communication to Alchemix core contributors for implementation support, troubleshooting, and custom strategy alignment.
-- **Strategic Launch:** Each partner is paired with a BD lead to coordinate launch strategy, ensuring the integration is timed for maximum ecosystem impact.
-- **The Network:** We provide warm introductions to other Alchemix-aligned protocols, DAOs, and yield providers to help you build deeper integrations across the DeFi ecosystem.
-
-### Co-Marketing & Ecosystem Amplification
+## Co-marketing & ecosystem amplification
 
 The Alchemix DAO maintains one of the most engaged and technically literate communities in DeFi. We use that reach to put your project in front of the right audience.
 
-- **Joint Narrative Building:** We collaborate through in-depth threads, blog posts, and newsletters that explain the _why_.
-- **High-Impact Community Events:** Partners are invited to our weekly Fireside chats and co-hosted Twitter/X Spaces to present their value proposition directly to the Alchemix community.
-- **Co-Branding Kit:** Access to high-resolution V3 assets and marketing templates to ensure a professional, cohesive look.
+- **Joint content** – We collaborate on in-depth threads, blog posts, and newsletters.
+- **Community events** – Partners are invited to our weekly Fireside chats and co-hosted Twitter/X Spaces to present to the Alchemix community.
+- **Co-branding kit** – Access to high-resolution v3 assets and marketing templates.
 
-### Growth & Incentives
+## Growth & incentives
 
-We believe in rewarding the liquidity and activity that drives the protocol forward.
+- **Incentive collaboration** – Where there is strategic overlap, the Alchemix DAO can collaborate on co-incentive programs or liquidity mining campaigns to bootstrap initial adoption.
+- **Feedback** – Our BD and product teams stay in sync with our partners on the Alchemix v3 roadmap.
+- **Ecosystem case studies** – We highlight successful integrations through dedicated case studies and “Partner Spotlight” features.
 
-- **Incentive Collaboration:** Where there is strategic overlap, the Alchemix DAO can collaborate on co-incentive programs or liquidity mining campaigns to bootstrap initial adoption.
-- **Continuous Feedback Loop:** Our BD and product teams stay in sync with our partners, ensuring the Alchemix V3 roadmap continues to support long-term needs.
-- **Ecosystem Case Studies:** We highlight successful integrations through dedicated case studies and "Partner Spotlight" features, documenting the real-world value created by the collaboration.
+## Brand assets
 
-### Resources
+All official logos, token marks, brand colors, and typography live on one page, with PNG and SVG downloads: [Marketing Material](/user/resources/marketing-material).
 
-- For branding assets, please refer to our [Marketing Material](../../user/marketing-material)
-- To reach our Business Development team, please fill in [this form](https://docs.google.com/forms/d/1QxQ2fjYckzqoAFAEY9xYXpXdw6zb4Z6o5NaIiUVhQlE/viewform).
+- **Use the assets as provided** – Don’t recolor, stretch, add effects to, or redraw the logo or token marks.
+- **Pick the right variant for your background** – Copper or White on dark backgrounds, Black on light. The standalone mark is for small sizes (favicons, avatars, token lists).
+- **Name the tokens correctly** – The synthetics are written *alUSD* and *alETH* (lowercase “al”), and the yield token is *Mix-Yield Token* or *MYT*.
+- **Integrations may reference Alchemix by name** – when describing a genuine integration (“Powered by Alchemix”, “alUSD supported”). Trademark use beyond that, including in project names or forked deployments, requires a license; see the [Friendly Fork Initiative](../how-to/friendly-fork.md) for what licensed forks may and may not use.
+
+For co-branding kits, high-resolution art, or anything not covered here, reach out to **@metalface** in the [official Discord](https://discord.gg/alchemix), or ask your BD contact.
+
+## Learn more
+
+- [Getting Started](../how-to/getting-started.md)
+- [Apply to Partner](../contact/apply-to-partner.md)
