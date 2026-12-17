@@ -1,0 +1,314 @@
+/* The protocol map. Two layouts: stacked (below) and side by side (the
+   .layRow / .layAuto rules at the end). Stacked is laid out like the
+   Introduction's loan fact rows: the name
+   at the left, its line of text beside it, body-size ink, no box. The three
+   stops run top to bottom in the page's order, and an arrow sits between each
+   pair: down from 1 to 2, up from 3 to 2. Under 520px of room the text moves
+   under the name. All sizes are whole pixels so the 1px lines land on the
+   pixel grid. Class names avoid the global [class*="..."] hooks in custom.css
+   (no wrap, strip, stat, label, value, title, body, grid, rows). */
+
+.map {
+  container-type: inline-size;
+}
+
+.route {
+  display: flex;
+  flex-direction: column;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+
+.stop p {
+  margin: 0;
+}
+
+.stopName.stopName {
+  color: var(--b-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.stopText.stopText {
+  color: var(--b-ink);
+  font-size: 1rem;
+  line-height: 28px;
+}
+
+/* The whole row is the link's target; the name carries the underline. */
+.stopLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* An arrow: a vertical line with a tip, its word to the right. */
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 6px 6px;
+}
+
+.connText {
+  color: var(--b-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.shaft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 10px;
+  height: 36px;
+}
+
+.up .shaft {
+  flex-direction: column-reverse;
+}
+
+.line {
+  display: block;
+  flex: 1 1 auto;
+  width: 1px;
+  background: var(--b-ink);
+}
+
+.tip {
+  display: block;
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.down .tip {
+  border-top: 9px solid var(--b-ink);
+}
+
+.up .tip {
+  border-bottom: 9px solid var(--b-ink);
+}
+
+/* Little room: the text goes under its name. Doubled selector so the override
+   wins wherever the production CSS minifier places it. */
+@container (max-width: 519px) {
+  .stop.stop {
+    display: block;
+  }
+
+  .stopText.stopText {
+    margin-top: 2px;
+    line-height: 24px;
+  }
+}
+
+/* Side by side (layout "row", or "auto" with 680px or more). Six half
+   columns: each stop takes two, so its centre falls on a column line, and each
+   arrow runs centre to centre over the two half columns between its stops.
+   Row 1 holds the arrow words, row 2 the dots and arrows (11px, so the 1px
+   line sits on a whole pixel at its middle), row 3 the names and lines.
+   Every rule names the layout class first, so it outranks the stacked rules
+   above wherever the minifier puts it. The two blocks are the same rules. */
+.layRow .route {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: auto 11px auto;
+}
+
+.layRow .conn {
+  display: contents;
+}
+
+.layRow .conn .connText {
+  grid-row: 1;
+  align-self: end;
+  padding: 0 6px 6px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.layRow .down .connText,
+.layRow .down .shaft {
+  grid-column: 2 / 4;
+}
+
+.layRow .up .connText,
+.layRow .up .shaft {
+  grid-column: 4 / 6;
+}
+
+.layRow .conn .shaft {
+  grid-row: 2;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  height: 11px;
+  margin: 0 12px;
+}
+
+.layRow .conn.up .shaft {
+  flex-direction: row-reverse;
+}
+
+.layRow .conn .line {
+  width: auto;
+  height: 1px;
+}
+
+.layRow .conn .tip.tip {
+  border: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.layRow .conn.down .tip.tip {
+  border-left: 9px solid var(--b-ink);
+}
+
+.layRow .conn.up .tip.tip {
+  border-right: 9px solid var(--b-ink);
+}
+
+.layRow .stop {
+  display: block;
+  grid-row: 2 / 4;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.layRow .at1 {
+  grid-column: 1 / 3;
+}
+
+.layRow .at2 {
+  grid-column: 3 / 5;
+}
+
+.layRow .at3 {
+  grid-column: 5 / 7;
+}
+
+/* The stop's dot, on the arrows' line (StepLine's mark, a size smaller). */
+.layRow .stop::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--b-ink);
+}
+
+.layRow .stopText.stopText {
+  margin-top: 2px;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+@container (min-width: 640px) {
+  .layAuto .route {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto 11px auto;
+  }
+
+  .layAuto .conn {
+    display: contents;
+  }
+
+  .layAuto .conn .connText {
+    grid-row: 1;
+    align-self: end;
+    padding: 0 6px 6px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .layAuto .down .connText,
+  .layAuto .down .shaft {
+    grid-column: 2 / 4;
+  }
+
+  .layAuto .up .connText,
+  .layAuto .up .shaft {
+    grid-column: 4 / 6;
+  }
+
+  .layAuto .conn .shaft {
+    grid-row: 2;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    height: 11px;
+    margin: 0 12px;
+  }
+
+  .layAuto .conn.up .shaft {
+    flex-direction: row-reverse;
+  }
+
+  .layAuto .conn .line {
+    width: auto;
+    height: 1px;
+  }
+
+  .layAuto .conn .tip.tip {
+    border: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
+  .layAuto .conn.down .tip.tip {
+    border-left: 9px solid var(--b-ink);
+  }
+
+  .layAuto .conn.up .tip.tip {
+    border-right: 9px solid var(--b-ink);
+  }
+
+  .layAuto .stop {
+    display: block;
+    grid-row: 2 / 4;
+    padding: 0 12px;
+    text-align: center;
+  }
+
+  .layAuto .at1 {
+    grid-column: 1 / 3;
+  }
+
+  .layAuto .at2 {
+    grid-column: 3 / 5;
+  }
+
+  .layAuto .at3 {
+    grid-column: 5 / 7;
+  }
+
+  .layAuto .stop::before {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--b-ink);
+  }
+
+  .layAuto .stopText.stopText {
+    margin-top: 2px;
+    line-height: 24px;
+    text-wrap: balance;
+  }
+}

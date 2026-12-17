@@ -1,0 +1,66 @@
+/* EarmarkLanes. Tokens only, so it follows light and dark. */
+.lanes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: center;
+}
+
+.laneName {
+  color: var(--b-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lane {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.earning,
+.idle {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+}
+
+.earning {
+  background: var(--b-ink);
+  color: var(--b-ground);
+  font-weight: 600;
+}
+
+.idle {
+  border: 1px dashed var(--b-dim);
+  color: var(--b-grey);
+}
+
+.endNote {
+  justify-self: end;
+  color: var(--b-grey);
+  font-size: 0.75rem;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--b-line);
+  color: var(--b-grey);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .lanes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .lane {
+    margin-bottom: 0.75rem;
+  }
+}

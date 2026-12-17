@@ -1,0 +1,107 @@
+/* GuideStart: the video at the top of a step-by-step guide. It sits on the
+   text measure, so it lines up with the paragraphs around it. */
+.start {
+  /* As wide as the screenshots under it, so every framed thing on a guide shares one width. */
+  max-width: none;
+  margin: 2rem 0 2.5rem;
+}
+
+/* Directly under the title, the plate's own margin is the gap. */
+:global(.alxPageBanner) + .start {
+  margin-top: 0;
+}
+
+/* A plain hairline box with the site's 2px corner, like the screenshots. */
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--b-line, rgba(211, 211, 211, 0.14));
+  border-radius: 2px;
+  background: #101011;
+}
+
+.frame iframe,
+.poster,
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.poster {
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* The still does not move on hover. Its own art has a frame drawn into it,
+   and a zoom pushes that frame out of line with the box.
+   Hover lifts the still to full brightness and lights the play button. */
+.poster img {
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+  opacity: 0.9;
+}
+
+.poster:hover img,
+.poster:focus-visible img {
+  opacity: 1;
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.5rem;
+  height: 4.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(16, 16, 17, 0.55);
+  backdrop-filter: blur(3px);
+  transition:
+    box-shadow 0.4s ease,
+    background-color 0.3s ease;
+}
+
+.play svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.play circle {
+  fill: none;
+  stroke: var(--b-mark, #f5c09a);
+  stroke-width: 1.25;
+}
+
+.play path {
+  fill: #ededed;
+}
+
+/* A soft copper glow round the play button, the one thing here to click. */
+.poster:hover .play,
+.poster:focus-visible .play {
+  background: rgba(16, 16, 17, 0.75);
+  box-shadow:
+    0 0 0 1px rgba(245, 192, 154, 0.35),
+    0 0 1.75rem 0.25rem rgba(245, 192, 154, 0.28);
+}
+
+.poster:focus-visible {
+  outline: 2px solid var(--alx-text, #e8e8ea);
+  outline-offset: 3px;
+}
+
+/* On a phone the play button is smaller, so it does not cover the title
+   printed on the video's own thumbnail. */
+@media (max-width: 600px) {
+  .play {
+    width: 3rem;
+    height: 3rem;
+  }
+}

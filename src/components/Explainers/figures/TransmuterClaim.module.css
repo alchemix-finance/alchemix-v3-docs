@@ -1,0 +1,102 @@
+/* TransmuterClaim. Tokens only, so it follows light and dark. */
+
+/* One bar: the vested part solid, the unvested part outlined. */
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin: 1.75rem 0 0.6rem;
+}
+
+.vestedPart,
+.unvestedPart {
+  flex-basis: 0;
+  min-width: 0;
+  border-radius: 3px;
+  transition: flex-grow 0.15s ease-out;
+}
+
+.vestedPart {
+  background: var(--b-ink);
+}
+
+.unvestedPart {
+  border: 1px solid var(--b-dim);
+}
+
+/* Under the bar: one column per half, with what that half turns into. */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  color: var(--b-ink);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.outcome p {
+  margin: 0;
+}
+
+.outcomeKey.outcomeKey {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.outcomeText.outcomeText {
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+.outcomeText.outcomeText img,
+.outcomeText.outcomeText svg {
+  display: inline-block;
+  margin: 0 0.125rem;
+  vertical-align: -3px;
+}
+
+@media (max-width: 600px) {
+  .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.keyVested,
+.keyUnvested {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.keyVested {
+  background: var(--b-ink);
+}
+
+.keyUnvested {
+  border: 1px solid var(--b-dim);
+}
+
+/* Keeps the read date on one line in the eyebrow. */
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vestedPart,
+  .unvestedPart {
+    transition: none;
+  }
+}
+
+.outcomeText strong {
+  white-space: nowrap;
+}
+
+/* A logo and its amount never part across two lines. */
+.amount {
+  white-space: nowrap;
+}

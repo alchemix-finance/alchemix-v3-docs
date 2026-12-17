@@ -1,0 +1,113 @@
+/* Cards on a hairline, the same corner and rule as every other panel on the
+   page. Two across in the article column, one on a phone. */
+/* Doubled, over the article's text measure for lists: the cards span the column like tables and figures do. */
+.grid.grid {
+  max-width: none;
+}
+
+/* Six tracks; each card spans 6 / (cards in its row), set in index.jsx so no
+   row holds a card alone. A narrow column stacks them. */
+.cardsBox {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two classes, over the article's own space between list items. */
+.grid > .item {
+  display: flex;
+  grid-column: span var(--span, 2);
+  margin: 0;
+}
+
+@container (max-width: 36rem) {
+  .grid > .item {
+    grid-column: 1 / -1;
+  }
+}
+
+.grid .card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid var(--b-line);
+  border-radius: 2px;
+  color: var(--b-ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.grid .card:hover {
+  border-color: var(--b-line-strong);
+  background-color: rgba(var(--b-fg-rgb), 0.04);
+  color: var(--b-ink);
+  text-decoration: none;
+}
+
+.grid .card:focus-visible {
+  outline: 2px solid var(--b-ink);
+  outline-offset: 2px;
+}
+
+/* The section the page belongs to, or the site a link leaves for. */
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--b-grey);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--b-dim);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover .arrow {
+  color: var(--b-ink);
+  transform: translateX(3px);
+}
+
+.title {
+  color: var(--b-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.description {
+  display: block;
+  color: var(--b-grey);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid .card,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover .arrow {
+    transform: none;
+  }
+}

@@ -1,0 +1,75 @@
+/* Four quarter tiles to a row, the year's heading above. Doubled class over
+   the article's own list rules. */
+.list.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin: 0 0 var(--ifm-leading);
+  padding: 0;
+  list-style: none;
+}
+
+.list.list > li {
+  margin: 0;
+}
+
+.tile {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--b-line);
+  border-radius: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.tile:hover,
+.tile:focus-within {
+  border-color: var(--b-line-strong);
+}
+
+/* An empty quarter keeps its slot, drawn as a faint dashed outline. */
+.empty {
+  min-height: 2.75rem;
+  border: 1px dashed var(--b-line);
+  border-radius: 2px;
+}
+
+.tile .open,
+.tile .save {
+  display: flex;
+  align-items: center;
+  color: var(--b-ink);
+  text-decoration: none;
+}
+
+.tile .open {
+  flex: 1;
+  padding: 0.625rem 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.tile .save {
+  padding: 0 0.75rem;
+  border-left: 1px solid var(--b-line);
+  color: var(--b-grey);
+}
+
+.tile .open:hover,
+.tile .save:hover {
+  background-color: rgba(var(--b-fg-rgb), 0.05);
+  color: var(--b-ink);
+  text-decoration: none;
+}
+
+.tile .open:focus-visible,
+.tile .save:focus-visible {
+  outline: 2px solid var(--b-ink);
+  outline-offset: -2px;
+}
+
+@media (max-width: 420px) {
+  .list.list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
