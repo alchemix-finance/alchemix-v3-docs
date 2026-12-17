@@ -1,0 +1,162 @@
+/* Step line. Words at body size in ink, grey only for the small line name and
+   the detail lines. No box: the line sits in the article column like the
+   Introduction's fact rows. Class names avoid the words custom.css styles
+   globally (wrap, track, fill, grid, strip, stat, label, value, title, body). */
+.room {
+  container-type: inline-size;
+  margin-top: 0.25rem;
+}
+
+/* One shared grid for every line, so stacked lines keep their stops in the
+   same columns. Every stop but the last shares the width; the last column is
+   as wide as its widest name. Each line takes five rows: its name, the wait
+   labels, the dots and line, the stop names, the details. */
+.stops {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: start;
+}
+
+.stops > * {
+  grid-row: var(--row);
+  grid-column: var(--col);
+  min-width: 0;
+}
+
+.rowName {
+  padding-bottom: 0.5rem;
+  color: var(--b-grey);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.laterLine {
+  padding-top: 1.75rem;
+}
+
+.waitText {
+  align-self: end;
+  padding: 0 1rem 0.5rem 1.5rem;
+  color: var(--b-ink);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.noWaits {
+  padding-bottom: 0;
+}
+
+.mark {
+  position: relative;
+  height: 12px;
+}
+
+/* The stop. */
+.mark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--b-ink);
+}
+
+/* The line on to the next stop. */
+.mark::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 20px;
+  right: 8px;
+  height: 2px;
+  background: var(--b-line-strong);
+}
+
+.markLast::after {
+  display: none;
+}
+
+.stopName {
+  padding: 0.625rem 1rem 0 0;
+  color: var(--b-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.detail {
+  padding: 0.25rem 1rem 0 0;
+  color: var(--b-grey);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Phone, or any column under 560px: one stop under the other, the line down
+   the left, each wait label beside the stretch of line it names. */
+@container (max-width: 559px) {
+  .stops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stops > * {
+    grid-column: 1;
+    grid-row: auto;
+    order: var(--o);
+    position: relative;
+    padding-left: 1.75rem;
+    padding-right: 0;
+    text-align: left;
+  }
+
+  .stops > .rowName {
+    padding-left: 0;
+  }
+
+  .stops > .mark {
+    display: none;
+  }
+
+  .stopName {
+    padding-top: 0;
+  }
+
+  .stopName::before {
+    content: "";
+    position: absolute;
+    top: 0.33em;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--b-ink);
+  }
+
+  .waitText,
+  .noWaits {
+    align-self: auto;
+    padding-top: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .continues::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    background: var(--b-line-strong);
+  }
+
+  .stopName.continues::after {
+    top: calc(0.33em + 16px);
+  }
+
+  .waitText.continues::after {
+    bottom: -4px;
+  }
+}

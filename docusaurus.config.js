@@ -5,13 +5,15 @@
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
 import { themes as prismThemes } from "prism-react-renderer";
+import remarkLinkCards from "./src/plugins/remark-link-cards.mjs";
+import rehypeTableLabels from "./src/plugins/rehype-table-labels.mjs";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "Alchemix Docs",
-  tagline: "Alchemix V3 Documentation",
+  tagline: "Alchemix v3 documentation",
   favicon: "img/favicon.png",
 
   // Set the production url of your site here
@@ -39,10 +41,8 @@ const config = {
     hooks: {
       onBrokenMarkdownLinks: "warn",
     },
-    mermaid: true,
   },
   themes: [
-    "@docusaurus/theme-mermaid",
     [
       require.resolve("@easyops-cn/docusaurus-search-local"),
       {
@@ -64,9 +64,11 @@ const config = {
           path: "docs/user",
           routeBasePath: "user",
           sidebarPath: require.resolve("./sidebars/sidebarsUser.js"),
+          // "Learn more" lists become link cards, "→" links become buttons.
+          beforeDefaultRemarkPlugins: [remarkLinkCards],
+          rehypePlugins: [rehypeTableLabels],
           editUrl:
             "https://github.com/alchemix-finance/alchemix-v3-docs/edit/main/",
-          // Disabled 2026-06-30 — see last-update-authors note above.
           showLastUpdateAuthor: false,
           showLastUpdateTime: false,
         },
@@ -78,22 +80,8 @@ const config = {
     ],
   ],
 
-  clientModules: [require.resolve("./src/clientModules/anchorRescroll.js")],
-
   plugins: [
-    // "Last updated by / on" footer DISABLED ENTIRELY (2026-06-30) to unblock
-    // the Vercel build. The new swizzle (src/theme/LastUpdated) + this plugin
-    // were the only code added between the last green deploy (49fa14e) and the
-    // first failing one (296d5ff); the four showLastUpdateAuthor/
-    // showLastUpdateTime flags below predate that (green at 49fa14e) but are
-    // also turned off here so the whole last-updated subsystem — including the
-    // per-doc `git log` shellout — is gone while debugging.
-    // To re-enable: flip the showLastUpdate* flags back to true, restore the
-    // swizzle (git checkout 296d5ff -- src/theme/LastUpdated/index.js), and
-    // uncomment the registration line below.
-    // require.resolve("./plugins/last-update-authors"),
-
-    // — DEV docs @ /dev
+    // Developer docs, /dev
     [
       "@docusaurus/plugin-content-docs",
       {
@@ -101,6 +89,8 @@ const config = {
         path: "docs/dev",
         routeBasePath: "dev",
         sidebarPath: require.resolve("./sidebars/sidebarsDev.js"),
+        beforeDefaultRemarkPlugins: [remarkLinkCards],
+        rehypePlugins: [rehypeTableLabels],
         // Docusaurus appends the doc path relative to the site dir (e.g.
         // "docs/dev/faq.md") to a string editUrl, so the base must NOT
         // repeat the docs/<section>/ segment.
@@ -111,7 +101,7 @@ const config = {
       },
     ],
 
-    // — Governance docs @ /governance
+    // Governance docs, /governance
     [
       "@docusaurus/plugin-content-docs",
       {
@@ -119,6 +109,8 @@ const config = {
         path: "docs/governance",
         routeBasePath: "governance",
         sidebarPath: require.resolve("./sidebars/sidebarsGovernance.js"),
+        beforeDefaultRemarkPlugins: [remarkLinkCards],
+        rehypePlugins: [rehypeTableLabels],
         editUrl:
           "https://github.com/alchemix-finance/alchemix-v3-docs/edit/main/",
         showLastUpdateAuthor: false,
@@ -126,7 +118,7 @@ const config = {
       },
     ],
 
-    // — PROJECTS docs @ /projects
+    // Integrations docs, /projects
     [
       "@docusaurus/plugin-content-docs",
       {
@@ -134,6 +126,8 @@ const config = {
         path: "docs/projects",
         routeBasePath: "projects",
         sidebarPath: require.resolve("./sidebars/sidebarsProjects.js"),
+        beforeDefaultRemarkPlugins: [remarkLinkCards],
+        rehypePlugins: [rehypeTableLabels],
         editUrl:
           "https://github.com/alchemix-finance/alchemix-v3-docs/edit/main/",
         showLastUpdateAuthor: false,
@@ -141,7 +135,7 @@ const config = {
       },
     ],
 
-    // Redirect  root `/` → `/user`
+    // Redirects
     [
       "@docusaurus/plugin-client-redirects",
       {
@@ -151,13 +145,45 @@ const config = {
             to: "/user",
           },
           {
-          from: '/resources/audits-and-reports/financial-reports',
-          to: '/user/financial-reports',
+            from: "/resources/audits-and-reports/financial-reports",
+            to: "/user/trust/financial-reports",
           },
-          // Pages removed in the 2026-06 docs pass → redirect old URLs so external/indexed links don't 404
+          // User docs are grouped by goal: every old URL forwards to its new
+          // home. The redirect keeps the #anchor and the query string.
+          ...[
+            ["/user/concepts/myt-and-yield", "/user/earn/mix-yield-token"],
+            ["/user/tutorials/use-passive-myt", "/user/earn/mixed-yield"],
+            ["/user/concepts/transmuter", "/user/earn/transmuter"],
+            ["/user/tutorials/redeem-alassets", "/user/earn/fixed-yield"],
+            ["/user/tutorials/ecosystem-vaults", "/user/earn/ecosystem-vaults"],
+            ["/user/concepts/self-repaying-loans", "/user/borrow/self-repaying-loans"],
+            ["/user/tutorials/borrowing-in-alchemix", "/user/borrow/take-a-loan"],
+            ["/user/tutorials/repay-loan", "/user/borrow/repay"],
+            ["/user/tutorials/withdraw", "/user/borrow/withdraw"],
+            ["/user/concepts/redemption-rate", "/user/borrow/redemption-rate"],
+            ["/user/concepts/liquidations", "/user/borrow/liquidations"],
+            ["/user/concepts/alAssets", "/user/protocol/alassets"],
+            ["/user/concepts/how-peg-is-maintained", "/user/protocol/peg"],
+            ["/user/concepts/fees", "/user/protocol/fees"],
+            ["/user/safety/risk-considerations", "/user/trust/risks"],
+            ["/user/safety/security", "/user/trust/security"],
+            ["/user/financial-reports", "/user/trust/financial-reports"],
+            ["/user/independent-research", "/user/trust/financial-reports#outside-coverage"],
+            // Pages folded into others.
+            ["/user/trust/research", "/user/trust/financial-reports#outside-coverage"],
+            ["/projects/support/brand-assets", "/projects/support/co-marketing#brand-assets"],
+            ["/projects/support/security", "/user/trust/security"],
+            ["/governance/onchain/onchain-governance-infrastructure", "/governance/intro"],
+            // The section root has no page of its own, so /governance forwards to the intro.
+            ["/governance", "/governance/intro"],
+            ["/user/links", "/user/resources/links"],
+            ["/user/marketing-material", "/user/resources/marketing-material"],
+            ["/user/v3-migration", "/user/resources/v3-migration"],
+          ].map(([from, to]) => ({ from, to })),
+          // Removed pages. Old links go to the closest live page.
           {
             from: "/user/tutorials/deposit-and-borrow",
-            to: "/user/tutorials/borrowing-in-alchemix",
+            to: "/user/borrow/take-a-loan",
           },
           {
             from: "/governance/onchain/how-to-vote",
@@ -168,14 +194,12 @@ const config = {
             to: "/governance/onchain/alcx-token",
           },
           {
-            // Orphaned v2-era dev FAQ deleted 2026-09-02; send old links to the v3 user FAQ
             from: "/dev/faq",
             to: "/user/faq",
           },
           {
-            // Lending tutorial deleted 2026-10-30 with the Euler 4-way market copy
             from: "/user/tutorials/lending",
-            to: "/user/tutorials/ecosystem-vaults",
+            to: "/user/earn/ecosystem-vaults",
           },
         ],
       },
@@ -203,10 +227,18 @@ const config = {
       //   textColor: "#1b1b1d",
       //   isCloseable: true,
       // },
-      image: "img/social-card.png",
+      // The link preview card. When the card is re-rendered, save it under a new
+      // file name so link previews drop their cached copy.
+      image: "img/docs-social-card.png",
+      metadata: [
+        { property: "og:image:width", content: "2400" },
+        { property: "og:image:height", content: "1260" },
+        { property: "og:image:alt", content: "Alchemix v3 docs: a protocol for saving, borrowing, and earning fixed-yield returns." },
+        { name: "twitter:image:alt", content: "Alchemix v3 docs: a protocol for saving, borrowing, and earning fixed-yield returns." },
+      ],
       colorMode: {
         defaultMode: "dark", // start in dark
-        disableSwitch: true, // hide the light/dark toggle
+        disableSwitch: false, // the light/dark button in the header
         respectPrefersColorScheme: false, // ignore OS preference
       },
       navbar: {
@@ -326,18 +358,13 @@ const config = {
         },
         copyright: `Copyright © 2020 - ${new Date().getFullYear()} Alchemix Labs.
         <br>
-        <span style="font-size: 0.6em; opacity: 0.8;">
+        <span style="font-size: 0.75em;">
         All rights reserved, no guarantees given. DeFi tools are not toys. Use at your own risk.
       </span>`,
       },
+      // Code blocks stay Coal in both modes, so both use the dark colors.
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
-      },
-      mermaid: {
-        options: {
-          flowchart: { curve: "linear" },
-        },
+        theme: prismThemes.dracula,
       },
     }),
 };

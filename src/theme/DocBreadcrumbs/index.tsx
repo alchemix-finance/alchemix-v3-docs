@@ -1,13 +1,8 @@
 import React from "react";
 import DocBreadcrumbs from "@theme-original/DocBreadcrumbs";
-import CopyForLLMButton from "../../components/CopyForLLMButton";
-import styles from "./styles.module.css";
 
+// The breadcrumbs alone. The "Copy for LLMs" button sits at the foot of the
+// page (src/theme/DocPaginator).
 export default function DocBreadcrumbsWrapper(props) {
-  return (
-    <div className={styles.row}>
-      <DocBreadcrumbs {...props} />
-      <CopyForLLMButton />
-    </div>
-  );
+  return <DocBreadcrumbs {...props} />;
 }

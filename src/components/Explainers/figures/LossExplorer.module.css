@@ -1,0 +1,5 @@
+/* LossExplorer: the two bars, one under the other. */
+.explorer {
+  display: grid;
+  gap: 1.5rem;
+}

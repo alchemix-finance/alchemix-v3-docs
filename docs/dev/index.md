@@ -10,7 +10,7 @@ import PageBanner from "@site/src/components/PageBanner";
 
 This section of the docs contains contract descriptions and architecture describing how Alchemix contracts work and interact on a technical level. For the authoritative contract source, see [github.com/alchemix-finance/v3](https://github.com/alchemix-finance/v3).
 
-### Quick start guide
+## Quick start guide
 
 1. **Deposit to Earn & Borrow**
 

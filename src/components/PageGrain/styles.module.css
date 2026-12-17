@@ -1,0 +1,20 @@
+/* Film grain on the page's ground: fixed to the window and behind all
+   content, so text, buttons, panels and the navigation sit on top of it,
+   clean. It shows only where the page's own background shows. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+:global(html[data-theme="light"]) .grain {
+  opacity: 0.045;
+}
+
+@media print {
+  .grain {
+    display: none;
+  }
+}
