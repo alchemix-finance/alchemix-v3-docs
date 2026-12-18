@@ -36,7 +36,8 @@ html[data-theme="dark"] .mark {
   line-height: 1;
 }
 
-/* Inside a node that already draws its own ring. */
-.bare {
+/* Inside a node that already draws its own ring. Doubled so it still wins
+   when the production minifier moves it above .mono. */
+.mono.bare {
   border-color: transparent;
 }

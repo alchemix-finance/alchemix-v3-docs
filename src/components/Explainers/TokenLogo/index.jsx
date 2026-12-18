@@ -36,6 +36,19 @@ const ICONS = {
   FLUID: TokenFLUID,
 };
 
+// Marks the app draws itself, in the page ink. The Transmuter is the flask
+// from the app's landing page (src/components/landing/graphics/Transmuter.tsx
+// in the frontend), without the plate behind it.
+const DRAWN = {
+  Transmuter: {
+    viewBox: "21 19 112 112",
+    paths: [
+      "M48.7378 110.978C48.7378 120.566 62.2958 128.344 79.0231 128.344C95.7505 128.344 109.308 120.576 109.308 110.978L87.24 45.6338H70.8257L48.7573 110.978H48.7378Z",
+      "M79.0231 110.978V39.0787C79.0231 18.8757 49.7844 16.1657 46.8205 39.0787C43.9641 61.1308 57.9916 74.6517 66.0618 81.9209C79.023 93.6122 79.0231 110.968 79.0231 110.968V110.978Z",
+    ],
+  },
+};
+
 // No published logo in the packages we use: a letter in a ring.
 const MONO = {
   Tokemak: "T",
@@ -43,12 +56,11 @@ const MONO = {
   Morpho: "M",
   Swap: "S",
   Exchanges: "Ex",
-  Transmuter: "Tr",
   Liquidator: "L",
   Wallet: "W",
 };
 
-export const TOKEN_KEYS = [...Object.keys(BRAND), ...Object.keys(ICONS), ...Object.keys(MONO)];
+export const TOKEN_KEYS = [...Object.keys(BRAND), ...Object.keys(ICONS), ...Object.keys(DRAWN), ...Object.keys(MONO)];
 
 export default function TokenLogo({ token, size = 24, mono, ring = true, className = "" }) {
   const brand = BRAND[token];
@@ -66,6 +78,16 @@ export default function TokenLogo({ token, size = 24, mono, ring = true, classNa
         style={backed ? { "--backing-pad": `${Math.max(2, Math.round(size * 0.1))}px` } : undefined}
         draggable={false}
       />
+    );
+  }
+  const drawn = DRAWN[token];
+  if (drawn && !mono) {
+    return (
+      <svg width={size} height={size} viewBox={drawn.viewBox} fill="none" className={`${styles.icon} ${className}`} aria-hidden="true">
+        {drawn.paths.map((d) => (
+          <path key={d} d={d} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
     );
   }
   const Icon = ICONS[token];
